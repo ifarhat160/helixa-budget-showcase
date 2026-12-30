@@ -1,0 +1,6 @@
+{
+  "Name": "HelixaBudgetSend",
+  "ProjectType": "Process",
+  "Description": "Phase 4: e-mails the budget templates listed in outbox\\send_list.csv",
+  "MainFile": "Main.xaml"
+}

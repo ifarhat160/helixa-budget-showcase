@@ -1,0 +1,32 @@
+# --- Python caches ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+
+# --- DuckDB database (rebuilt by phase2 run_pipeline) ---
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Office lock files (open Excel files) ---
+~$*
+
+# --- Delivery archives ---
+*.zip
+
+# --- Secrets, just in case ---
+.env

@@ -1,0 +1,15 @@
+SCOPE,DRIVER,VALUE,UNIT,FEEDS,GUESS
+FR01,material_price_increase_2027,0.03,ratio,"601000, price variance",Y
+US01,material_price_increase_2027,0.03,ratio,"601000, price variance",Y
+FR01,hourly_rate_increase_2027,0.025,ratio,"943000, rate variance",Y
+US01,hourly_rate_increase_2027,0.025,ratio,"943000, rate variance",Y
+ALL,scrap_rate,0.03,ratio,yield variance,Y
+FR01,average_gross_salary,42000.0,EUR/FTE/year,641000,Y
+US01,average_gross_salary,62000.0,USD/FTE/year,641000,Y
+FR01,social_charge_rate,0.45,ratio,645000,Y
+US01,social_charge_rate,0.25,ratio,645000,Y
+ALL,energy_kwh_per_machine_hour,25.0,kWh/h,606100,Y
+FR01,energy_price,0.15,EUR/kWh,606100,Y
+US01,energy_price,0.1,USD/kWh,606100,Y
+ALL,fixed_cost_inflation_2027,0.025,ratio,other primary costs (N-1 actual based),Y
+ALL,budget_rate_EURUSD_2027,1.15,USD per EUR,"US01 conversion, FX variance",Y

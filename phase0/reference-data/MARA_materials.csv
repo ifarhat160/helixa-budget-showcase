@@ -1,0 +1,15 @@
+MATNR,MTART,MAKTX,MEINS,PROGRAM,GUESS
+HX-1001,FERT,"Wing-to-pylon bracket, titanium",EA,SL200,Y
+HX-1002,FERT,Fuselage frame fitting,EA,SL200,Y
+HX-1003,FERT,Actuator housing,EA,WB9,Y
+HX-1004,FERT,Landing-gear door hinge assembly,EA,WB9,Y
+HX-2001,HALB,Hinge arm (sub-part of HX-1004),EA,WB9,Y
+HX-1101,FERT,Wing spar fitting,EA,BJ7,Y
+HX-1102,FERT,"Seat track segment, titanium",EA,SL200,Y
+RM-TI64-BAR,ROH,Ti-6Al-4V bar,KG,,Y
+RM-AL7050-PL,ROH,Al 7050-T7451 plate,KG,,Y
+RM-AL2024-PL,ROH,Al 2024-T351 plate,KG,,Y
+RM-IN718-BAR,ROH,Inconel 718 bar,KG,,Y
+PP-FAST-KIT,ROH,Fastener kit (hinge assembly),EA,,Y
+CS-TOOLS,HIBE,Carbide cutting tools (expensed),EA,,Y
+CS-CHEM,HIBE,Anodising / passivation chemicals,L,,Y

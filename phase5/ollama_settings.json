@@ -1,0 +1,10 @@
+{
+  "ollama_url": "http://localhost:11434",
+  "model": "qwen3:4b",
+  "fallback_model": "llama3.2:3b",
+  "think": false,
+  "temperature": 0,
+  "seed": 42,
+  "num_ctx": 4096,
+  "timeout_seconds": 600
+}

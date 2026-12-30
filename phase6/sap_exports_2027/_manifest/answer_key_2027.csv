@@ -1,0 +1,10 @@
+event_id,start,end,company_code,scope,variance_type,effect,impact_eur,basis
+E27-01,2027-01,2027-06,US01,HX-1101,revenue_volume,BizJet 7 rate cut goes on: HX-1101 sells 20% below the 2027 driver,-297845.0,"lost units x budget price (revenue only, at the budget rate)"
+E27-02,2027-03,2027-06,FR01,HX-1002,sales_price,SL200 customer gets a 4% price concession on HX-1002,-49236.0,units sold x budget price x 4%
+E27-03,2027-02,2027-06,ALL,RM-AL7050-PL,material_price,aluminium 7050 plate surcharge +8% (both plants),-37765.0,"aluminium invoices x (1 - 1/1.08), US at the budget rate"
+E27-04,2027-01,2027-06,FR01,HX-1003,material_yield,Inconel scrap 8% instead of 3% on HX-1003,-6353.0,19 extra scrapped parts x 6 kg x budget price
+E27-05,2027-04,2027-06,US01,US-5AX,efficiency,US 5-axis cycle time +15% (new operators),-38319.0,"269 extra machine hours x 164.00 USD (activity value, not cash), at the budget rate"
+E27-06,2027-01,2027-06,FR01,FR01,labour_rate,French wage agreement +4% instead of the 2.5% in the budget,-30928.0,salaries + social charges x 1.5%
+E27-07,2027-03,2027-06,FR01,410100,headcount,2 temporary operators hired on 5-axis machining (not in budget),-37477.0,"2 FTE x budget salary + social charges, March to June"
+E27-08,2027-05,2027-05,FR01,420100,spending,"5-axis spindle replacement, one-off 60,000 EUR on 615200",-60000.0,invoice amount
+E27-09,2027-01,2027-06,US01,US01,fx,USD weaker than budget: EUR/USD 1.16 -> 1.215 vs 1.15,-76730.0,"US01 revenue at the actual monthly rates - at the budget rate 1.15 (net effect on the result, costs included: 656 EUR)"

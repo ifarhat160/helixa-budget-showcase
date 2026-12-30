@@ -1,0 +1,173 @@
+﻿table,table_description,column,type,description
+dim_date,One row per month (2025 to 2027). Link facts on period_key.,period_key,BIGINT,Month as yyyymm (e.g. 202706). Key to dim_date.
+dim_date,One row per month (2025 to 2027). Link facts on period_key.,fiscal_year,BIGINT,Year.
+dim_date,One row per month (2025 to 2027). Link facts on period_key.,period,BIGINT,Month number 1 to 12.
+dim_date,One row per month (2025 to 2027). Link facts on period_key.,month_start,DATE,First day of the month (a real date for Power BI axes).
+dim_date,One row per month (2025 to 2027). Link facts on period_key.,quarter,VARCHAR,Q1 to Q4.
+dim_date,One row per month (2025 to 2027). Link facts on period_key.,period_label,VARCHAR,"Month as mm.yyyy, like in SAP."
+dim_date,One row per month (2025 to 2027). Link facts on period_key.,month_name,VARCHAR,Month as 'Jun 2027'.
+dim_date,One row per month (2025 to 2027). Link facts on period_key.,month_short,VARCHAR,Month as 'Jun'.
+dim_date,One row per month (2025 to 2027). Link facts on period_key.,is_ytd,BOOLEAN,True for the 2027 months already closed (year to date).
+dim_date,One row per month (2025 to 2027). Link facts on period_key.,month_status,VARCHAR,"history (before 2027), actual (2027 closed months) or forecast (2027 months to come)."
+dim_company,The two company codes: FR01 (EUR) and US01 (USD).,company_code,VARCHAR,SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+dim_company,The two company codes: FR01 (EUR) and US01 (USD).,company_name,VARCHAR,Company name.
+dim_company,The two company codes: FR01 (EUR) and US01 (USD).,city,VARCHAR,City.
+dim_company,The two company codes: FR01 (EUR) and US01 (USD).,country,VARCHAR,Country.
+dim_company,The two company codes: FR01 (EUR) and US01 (USD).,currency,VARCHAR,Currency code.
+dim_cost_center,"The 19 cost centers, with their company and category.",cost_center,VARCHAR,SAP cost center number.
+dim_cost_center,"The 19 cost centers, with their company and category.",cost_center_name,VARCHAR,"Cost center name (SAP short text, 20 characters)."
+dim_cost_center,"The 19 cost centers, with their company and category.",cost_center_label,VARCHAR,"Number + name, for slicers."
+dim_cost_center,"The 19 cost centers, with their company and category.",company_code,VARCHAR,SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+dim_cost_center,"The 19 cost centers, with their company and category.",category,VARCHAR,"P production, S support, A administration."
+dim_cost_center,"The 19 cost centers, with their company and category.",category_name,VARCHAR,Category in words.
+dim_cost_center,"The 19 cost centers, with their company and category.",responsible,VARCHAR,Person responsible (SAP short text).
+dim_account,General ledger accounts and the P&L line they belong to.,account,VARCHAR,General ledger account.
+dim_account,General ledger accounts and the P&L line they belong to.,account_name,VARCHAR,Account name.
+dim_account,General ledger accounts and the P&L line they belong to.,account_label,VARCHAR,"Number + name, for slicers."
+dim_account,General ledger accounts and the P&L line they belong to.,account_type,VARCHAR,"P primary cost/revenue, N financial, S secondary (internal allocation)."
+dim_account,General ledger accounts and the P&L line they belong to.,reporting_line,VARCHAR,"P&L line: Revenue, Material, Subcontracting, Labour, Overheads, Depreciation, FX result, Internal allocation."
+dim_account,General ledger accounts and the P&L line they belong to.,line_order,BIGINT,Sort order of the P&L lines (use 'Sort by column').
+dim_account,General ledger accounts and the P&L line they belong to.,in_result,BOOLEAN,True for accounts counted in the result (internal allocations net to 0 per company).
+dim_material,Products and raw materials per plant (key = material|plant).,material_key,VARCHAR,material|plant. Key to dim_material.
+dim_material,Products and raw materials per plant (key = material|plant).,material,VARCHAR,SAP material number.
+dim_material,Products and raw materials per plant (key = material|plant).,plant,VARCHAR,SAP plant.
+dim_material,Products and raw materials per plant (key = material|plant).,material_name,VARCHAR,Material description.
+dim_material,Products and raw materials per plant (key = material|plant).,material_label,VARCHAR,"Number + name, for slicers."
+dim_material,Products and raw materials per plant (key = material|plant).,material_type,VARCHAR,"FERT finished product, ROH raw material, ..."
+dim_material,Products and raw materials per plant (key = material|plant).,program,VARCHAR,Aircraft program the product belongs to.
+dim_material,Products and raw materials per plant (key = material|plant).,unit,VARCHAR,Unit of measure.
+dim_material,Products and raw materials per plant (key = material|plant).,standard_price,DOUBLE,"SAP standard price per unit, local currency."
+dim_material,Products and raw materials per plant (key = material|plant).,currency,VARCHAR,Currency code.
+dim_work_center,Machines groups with their hourly rate and capacity.,work_center,VARCHAR,SAP work center (machine group).
+dim_work_center,Machines groups with their hourly rate and capacity.,plant,VARCHAR,SAP plant.
+dim_work_center,Machines groups with their hourly rate and capacity.,work_center_name,VARCHAR,Work center name.
+dim_work_center,Machines groups with their hourly rate and capacity.,cost_center,VARCHAR,SAP cost center number.
+dim_work_center,Machines groups with their hourly rate and capacity.,hourly_rate,DOUBLE,"Machine hour rate, local currency."
+dim_work_center,Machines groups with their hourly rate and capacity.,currency,VARCHAR,Currency code.
+dim_work_center,Machines groups with their hourly rate and capacity.,machines,BIGINT,Number of machines.
+dim_work_center,Machines groups with their hourly rate and capacity.,monthly_capacity_hours,DOUBLE,Machine hours available per month.
+dim_version,"Actuals, budget versions and reforecasts, in a logical order.",version,VARCHAR,ACT = actuals; BUD... = budget versions; RF2027_6P6 = 6+6 reforecast.
+dim_version,"Actuals, budget versions and reforecasts, in a logical order.",version_name,VARCHAR,Version in words.
+dim_version,"Actuals, budget versions and reforecasts, in a logical order.",version_type,VARCHAR,"actual, budget or forecast."
+dim_version,"Actuals, budget versions and reforecasts, in a logical order.",sort_order,BIGINT,Logical order of the versions (use 'Sort by column').
+dim_variance_type,"The 13 variance causes, their label and their step in the bridge.",variance_type,VARCHAR,Technical name of the cause (Phase 6).
+dim_variance_type,"The 13 variance causes, their label and their step in the bridge.",cause,VARCHAR,Cause in words.
+dim_variance_type,"The 13 variance causes, their label and their step in the bridge.",bridge_step,VARCHAR,Step of the budget -> actual bridge the cause belongs to.
+dim_variance_type,"The 13 variance causes, their label and their step in the bridge.",step_order,BIGINT,"Order of the bridge steps (0 = budget result, 11 = actual result)."
+fact_pnl,"Every P&L line per month: actuals, budgets and reforecasts.",version,VARCHAR,ACT = actuals; BUD... = budget versions; RF2027_6P6 = 6+6 reforecast.
+fact_pnl,"Every P&L line per month: actuals, budgets and reforecasts.",company_code,VARCHAR,SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+fact_pnl,"Every P&L line per month: actuals, budgets and reforecasts.",period_key,BIGINT,Month as yyyymm (e.g. 202706). Key to dim_date.
+fact_pnl,"Every P&L line per month: actuals, budgets and reforecasts.",account,VARCHAR,General ledger account.
+fact_pnl,"Every P&L line per month: actuals, budgets and reforecasts.",cost_center,VARCHAR,SAP cost center number.
+fact_pnl,"Every P&L line per month: actuals, budgets and reforecasts.",material_key,VARCHAR,material|plant. Key to dim_material.
+fact_pnl,"Every P&L line per month: actuals, budgets and reforecasts.",material,VARCHAR,SAP material number.
+fact_pnl,"Every P&L line per month: actuals, budgets and reforecasts.",plant,VARCHAR,SAP plant.
+fact_pnl,"Every P&L line per month: actuals, budgets and reforecasts.",amount_local,DOUBLE,"Amount in local currency (SAP sign: revenue -, costs +; in fact_variance: + favourable)."
+fact_pnl,"Every P&L line per month: actuals, budgets and reforecasts.",local_currency,VARCHAR,"EUR for FR01, USD for US01."
+fact_pnl,"Every P&L line per month: actuals, budgets and reforecasts.",amount_eur,DOUBLE,"Amount in EUR. fact_pnl: SAP sign. Variance tables: + favourable, - unfavourable."
+fact_pnl,"Every P&L line per month: actuals, budgets and reforecasts.",result_eur,DOUBLE,"Effect on the result in EUR: revenue +, costs -. SUM = result."
+fact_pnl,"Every P&L line per month: actuals, budgets and reforecasts.",quantity,DOUBLE,"Quantity (units sold, kg, hours, FTE...)."
+fact_pnl,"Every P&L line per month: actuals, budgets and reforecasts.",unit,VARCHAR,Unit of measure.
+fact_variance,"Actual - budget 2027 split into 13 causes, per month (Phase 6).",company_code,VARCHAR,SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+fact_variance,"Actual - budget 2027 split into 13 causes, per month (Phase 6).",period_key,BIGINT,Month as yyyymm (e.g. 202706). Key to dim_date.
+fact_variance,"Actual - budget 2027 split into 13 causes, per month (Phase 6).",account,VARCHAR,General ledger account.
+fact_variance,"Actual - budget 2027 split into 13 causes, per month (Phase 6).",cost_center,VARCHAR,SAP cost center number.
+fact_variance,"Actual - budget 2027 split into 13 causes, per month (Phase 6).",object,VARCHAR,"What the variance is about: a product, a material or empty."
+fact_variance,"Actual - budget 2027 split into 13 causes, per month (Phase 6).",variance_type,VARCHAR,Technical name of the cause (Phase 6).
+fact_variance,"Actual - budget 2027 split into 13 causes, per month (Phase 6).",amount_local,DOUBLE,"Amount in local currency (SAP sign: revenue -, costs +; in fact_variance: + favourable)."
+fact_variance,"Actual - budget 2027 split into 13 causes, per month (Phase 6).",amount_eur,DOUBLE,"Amount in EUR. fact_pnl: SAP sign. Variance tables: + favourable, - unfavourable."
+fact_bridge,"Budget result -> 10 steps -> actual result, year to date, per company (waterfall; group = FR01 + US01).",company_code,VARCHAR,SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+fact_bridge,"Budget result -> 10 steps -> actual result, year to date, per company (waterfall; group = FR01 + US01).",step_order,BIGINT,"Order of the bridge steps (0 = budget result, 11 = actual result)."
+fact_bridge,"Budget result -> 10 steps -> actual result, year to date, per company (waterfall; group = FR01 + US01).",step,VARCHAR,Bridge step in words.
+fact_bridge,"Budget result -> 10 steps -> actual result, year to date, per company (waterfall; group = FR01 + US01).",amount_eur,DOUBLE,"Amount in EUR. fact_pnl: SAP sign. Variance tables: + favourable, - unfavourable."
+fact_top_causes,"The 10 biggest causes year to date, with one sentence each.",rank,BIGINT,1 = biggest cause in absolute value.
+fact_top_causes,"The 10 biggest causes year to date, with one sentence each.",company_code,VARCHAR,SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+fact_top_causes,"The 10 biggest causes year to date, with one sentence each.",cause,VARCHAR,Cause in words.
+fact_top_causes,"The 10 biggest causes year to date, with one sentence each.",account,VARCHAR,General ledger account.
+fact_top_causes,"The 10 biggest causes year to date, with one sentence each.",cost_center,VARCHAR,SAP cost center number.
+fact_top_causes,"The 10 biggest causes year to date, with one sentence each.",object,VARCHAR,"What the variance is about: a product, a material or empty."
+fact_top_causes,"The 10 biggest causes year to date, with one sentence each.",amount_eur,DOUBLE,"Amount in EUR. fact_pnl: SAP sign. Variance tables: + favourable, - unfavourable."
+fact_top_causes,"The 10 biggest causes year to date, with one sentence each.",explanation,VARCHAR,"One sentence with the driver figures (units, prices, FTE)."
+fact_reforecast_summary,"Budget, actual H1, forecast H2 and full-year landing per company.",company_code,VARCHAR,SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+fact_reforecast_summary,"Budget, actual H1, forecast H2 and full-year landing per company.",budget_revenue,DOUBLE,"Full-year budget revenue, EUR."
+fact_reforecast_summary,"Budget, actual H1, forecast H2 and full-year landing per company.",landing_revenue,DOUBLE,"Full-year landing revenue (actual H1 + forecast H2), EUR."
+fact_reforecast_summary,"Budget, actual H1, forecast H2 and full-year landing per company.",budget_result,DOUBLE,"Full-year budget result, EUR."
+fact_reforecast_summary,"Budget, actual H1, forecast H2 and full-year landing per company.",actual_h1,DOUBLE,"Actual result January to June, EUR."
+fact_reforecast_summary,"Budget, actual H1, forecast H2 and full-year landing per company.",forecast_h2,DOUBLE,"Forecast result July to December, EUR."
+fact_reforecast_summary,"Budget, actual H1, forecast H2 and full-year landing per company.",landing_result,DOUBLE,"Full-year landing result, EUR."
+fact_reforecast_summary,"Budget, actual H1, forecast H2 and full-year landing per company.",gap,DOUBLE,"Landing result - budget result, EUR."
+fact_reforecast_effects,Effect of each reforecast assumption on the H2 result.,company_code,VARCHAR,SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+fact_reforecast_effects,Effect of each reforecast assumption on the H2 result.,driver,VARCHAR,"Reforecast driver (volume, price, headcount ...)."
+fact_reforecast_effects,Effect of each reforecast assumption on the H2 result.,effect_eur,DOUBLE,"Effect on the H2 result vs budget, EUR."
+fact_reforecast_assumptions,"What H1 taught: driver, budget value, latest value, factor.",driver,VARCHAR,"Reforecast driver (volume, price, headcount ...)."
+fact_reforecast_assumptions,"What H1 taught: driver, budget value, latest value, factor.",company_code,VARCHAR,SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+fact_reforecast_assumptions,"What H1 taught: driver, budget value, latest value, factor.",scope,VARCHAR,"What the factor applies to (product, material, cost center ...)."
+fact_reforecast_assumptions,"What H1 taught: driver, budget value, latest value, factor.",budget_value,DOUBLE,Value in the budget.
+fact_reforecast_assumptions,"What H1 taught: driver, budget value, latest value, factor.",latest_value,DOUBLE,"Value seen in H1 (or Q2, or June)."
+fact_reforecast_assumptions,"What H1 taught: driver, budget value, latest value, factor.",factor,DOUBLE,"latest / budget, applied to July-December."
+fact_reforecast_assumptions,"What H1 taught: driver, budget value, latest value, factor.",basis,VARCHAR,Why (or why not) the factor is used.
+fact_machine_efficiency,Machine hours actual vs standard per work center and month (2027).,company_code,VARCHAR,SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+fact_machine_efficiency,Machine hours actual vs standard per work center and month (2027).,period_key,BIGINT,Month as yyyymm (e.g. 202706). Key to dim_date.
+fact_machine_efficiency,Machine hours actual vs standard per work center and month (2027).,work_center,VARCHAR,SAP work center (machine group).
+fact_machine_efficiency,Machine hours actual vs standard per work center and month (2027).,cost_center,VARCHAR,SAP cost center number.
+fact_machine_efficiency,Machine hours actual vs standard per work center and month (2027).,actual_hours,DOUBLE,Machine hours booked.
+fact_machine_efficiency,Machine hours actual vs standard per work center and month (2027).,std_hours,DOUBLE,Standard hours for the good parts made.
+fact_machine_efficiency,Machine hours actual vs standard per work center and month (2027).,flex_hours,DOUBLE,Standard hours including the budget scrap.
+fact_machine_efficiency,Machine hours actual vs standard per work center and month (2027).,rate_2027,DOUBLE,"2027 activity rate per machine hour, local currency."
+fact_machine_efficiency,Machine hours actual vs standard per work center and month (2027).,efficiency_hours,DOUBLE,"Standard - actual hours: + faster than standard, - hours lost."
+fact_machine_efficiency,Machine hours actual vs standard per work center and month (2027).,yield_hours,DOUBLE,Flexed - standard hours: - = hours spent on scrap above the budget rate.
+fact_machine_efficiency,Machine hours actual vs standard per work center and month (2027).,efficiency_value_eur,DOUBLE,"Efficiency hours x activity rate, EUR: + favourable (operational view, not in the result)."
+fact_machine_efficiency,Machine hours actual vs standard per work center and month (2027).,yield_value_eur,DOUBLE,"Yield hours valued at the activity rate, EUR."
+fact_machine_efficiency,Machine hours actual vs standard per work center and month (2027).,efficiency_pct,DOUBLE,"Efficiency hours / standard hours x 100: 0 = on standard, -13.5 = 13.5% slower."
+fact_production,"Good parts, scrap and hours per month, work center and material (actuals).",period_key,BIGINT,Month as yyyymm (e.g. 202706). Key to dim_date.
+fact_production,"Good parts, scrap and hours per month, work center and material (actuals).",plant,VARCHAR,SAP plant.
+fact_production,"Good parts, scrap and hours per month, work center and material (actuals).",work_center,VARCHAR,SAP work center (machine group).
+fact_production,"Good parts, scrap and hours per month, work center and material (actuals).",material_key,VARCHAR,material|plant. Key to dim_material.
+fact_production,"Good parts, scrap and hours per month, work center and material (actuals).",material,VARCHAR,SAP material number.
+fact_production,"Good parts, scrap and hours per month, work center and material (actuals).",good_quantity,DOUBLE,Good parts confirmed.
+fact_production,"Good parts, scrap and hours per month, work center and material (actuals).",scrap_quantity,DOUBLE,Scrapped parts confirmed.
+fact_production,"Good parts, scrap and hours per month, work center and material (actuals).",actual_hours,DOUBLE,Machine hours booked.
+fact_production,"Good parts, scrap and hours per month, work center and material (actuals).",standard_hours,DOUBLE,Standard hours for the confirmed parts.
+fact_production_plan,"Budget 2027 production plan: demand, scrap rate, quantity to make.",period_key,BIGINT,Month as yyyymm (e.g. 202706). Key to dim_date.
+fact_production_plan,"Budget 2027 production plan: demand, scrap rate, quantity to make.",plant,VARCHAR,SAP plant.
+fact_production_plan,"Budget 2027 production plan: demand, scrap rate, quantity to make.",material_key,VARCHAR,material|plant. Key to dim_material.
+fact_production_plan,"Budget 2027 production plan: demand, scrap rate, quantity to make.",material,VARCHAR,SAP material number.
+fact_production_plan,"Budget 2027 production plan: demand, scrap rate, quantity to make.",material_type,VARCHAR,"FERT finished product, ROH raw material, ..."
+fact_production_plan,"Budget 2027 production plan: demand, scrap rate, quantity to make.",demand_qty,DOUBLE,Parts to deliver (sales plan).
+fact_production_plan,"Budget 2027 production plan: demand, scrap rate, quantity to make.",scrap_rate,DOUBLE,Budget scrap rate.
+fact_production_plan,"Budget 2027 production plan: demand, scrap rate, quantity to make.",production_qty,DOUBLE,Parts to make including scrap.
+fact_budget_cascade,Budget 2027 result per version: DRV -> V1 -> V2 -> FINAL (k EUR).,version,VARCHAR,ACT = actuals; BUD... = budget versions; RF2027_6P6 = 6+6 reforecast.
+fact_budget_cascade,Budget 2027 result per version: DRV -> V1 -> V2 -> FINAL (k EUR).,sort_order,BIGINT,Logical order of the versions (use 'Sort by column').
+fact_budget_cascade,Budget 2027 result per version: DRV -> V1 -> V2 -> FINAL (k EUR).,revenue_k_eur,DOUBLE,"Revenue, k EUR."
+fact_budget_cascade,Budget 2027 result per version: DRV -> V1 -> V2 -> FINAL (k EUR).,costs_k_eur,DOUBLE,"Costs, k EUR."
+fact_budget_cascade,Budget 2027 result per version: DRV -> V1 -> V2 -> FINAL (k EUR).,result_k_eur,DOUBLE,"Result, k EUR."
+fact_challenge,The AI challenger's verdict on each changed budget line (Phase 5).,line_id,VARCHAR,Budget line: cost center-account-n1 or -new.
+fact_challenge,The AI challenger's verdict on each changed budget line (Phase 5).,cost_center,VARCHAR,SAP cost center number.
+fact_challenge,The AI challenger's verdict on each changed budget line (Phase 5).,company_code,VARCHAR,SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+fact_challenge,The AI challenger's verdict on each changed budget line (Phase 5).,currency,VARCHAR,Currency code.
+fact_challenge,The AI challenger's verdict on each changed budget line (Phase 5).,account,VARCHAR,General ledger account.
+fact_challenge,The AI challenger's verdict on each changed budget line (Phase 5).,line_kind,VARCHAR,"n1 = line that existed in 2026, new = line added by the manager."
+fact_challenge,The AI challenger's verdict on each changed budget line (Phase 5).,total_drv,DOUBLE,"Driver-based proposal for the year, local currency."
+fact_challenge,The AI challenger's verdict on each changed budget line (Phase 5).,total_v1,DOUBLE,"Manager's figure (V1) for the year, local currency."
+fact_challenge,The AI challenger's verdict on each changed budget line (Phase 5).,change,DOUBLE,"V1 - DRV, local currency."
+fact_challenge,The AI challenger's verdict on each changed budget line (Phase 5).,change_eur,DOUBLE,"V1 - DRV, EUR."
+fact_challenge,The AI challenger's verdict on each changed budget line (Phase 5).,comment,VARCHAR,Manager's justification.
+fact_challenge,The AI challenger's verdict on each changed budget line (Phase 5).,verdict,VARCHAR,accept or challenge.
+fact_challenge,The AI challenger's verdict on each changed budget line (Phase 5).,bias_type,VARCHAR,"Kind of budget game found (padding, one-off, double count ...)."
+fact_challenge,The AI challenger's verdict on each changed budget line (Phase 5).,severity,VARCHAR,"low, medium, high."
+fact_challenge,The AI challenger's verdict on each changed budget line (Phase 5).,reason,VARCHAR,Why the challenger accepted or challenged the line.
+fact_challenge,The AI challenger's verdict on each changed budget line (Phase 5).,question_to_manager,VARCHAR,Question sent to the manager.
+fact_challenge,The AI challenger's verdict on each changed budget line (Phase 5).,accepted_amount,DOUBLE,"Amount the challenger accepts for the year, local currency."
+fact_challenge,The AI challenger's verdict on each changed budget line (Phase 5).,proposed_saving,DOUBLE,"V1 - accepted amount, local currency."
+fact_challenge,The AI challenger's verdict on each changed budget line (Phase 5).,source,VARCHAR,ai or rules (who decided).
+fact_fx_rate,EUR/USD rates: budget rate and monthly actual rates.,rate_type,VARCHAR,"average (monthly actual), closing (month end) or budget."
+fact_fx_rate,EUR/USD rates: budget rate and monthly actual rates.,period_key,BIGINT,Month as yyyymm (e.g. 202706). Key to dim_date.
+fact_fx_rate,EUR/USD rates: budget rate and monthly actual rates.,rate_date,DATE,Date of the rate.
+fact_fx_rate,EUR/USD rates: budget rate and monthly actual rates.,from_currency,VARCHAR,From currency.
+fact_fx_rate,EUR/USD rates: budget rate and monthly actual rates.,to_currency,VARCHAR,To currency.
+fact_fx_rate,EUR/USD rates: budget rate and monthly actual rates.,rate,DOUBLE,Exchange rate (1 EUR = x USD).
+meta,One row: the as-of month and the versions the cockpit compares.,as_of_period,BIGINT,Last closed month (yyyymm).
+meta,One row: the as-of month and the versions the cockpit compares.,as_of_label,VARCHAR,Last closed month as mm.yyyy.
+meta,One row: the as-of month and the versions the cockpit compares.,budget_version,VARCHAR,Budget the cockpit compares with.
+meta,One row: the as-of month and the versions the cockpit compares.,forecast_version,VARCHAR,Reforecast the cockpit shows.
+meta,One row: the as-of month and the versions the cockpit compares.,exported_at,TIMESTAMP,When this export was made.

@@ -1,0 +1,24 @@
+08.01.2027                    Dynamic List Display                    1
+Table:	MARA
+Displayed Fields:	10 of 10	Fixed Columns:	0
+Exported by:	HXBATCH
+
+	MATNR	MTART	MATKL	MEINS	MAKTX	BWKEY	VPRSV	STPRS	PEINH	WAERS
+	RM-TI64-BAR       	ROH		KG	Ti-6Al-4V bar                           	FR10	S	38,00	1	EUR
+	RM-TI64-BAR       	ROH		KG	Ti-6Al-4V bar                           	US10	S	42,00	1	USD
+	RM-AL7050-PL      	ROH		KG	Al 7050-T7451 plate                     	FR10	S	9,50	1	EUR
+	RM-AL7050-PL      	ROH		KG	Al 7050-T7451 plate                     	US10	S	10,50	1	USD
+	RM-AL2024-PL      	ROH		KG	Al 2024-T351 plate                      	FR10	S	7,00	1	EUR
+	RM-IN718-BAR      	ROH		KG	Inconel 718 bar                         	FR10	S	55,00	1	EUR
+	PP-FAST-KIT       	ROH		EA	Fastener kit (hinge assembly)           	FR10	S	85,00	1	EUR
+	CS-TOOLS          	HIBE		EA	Carbide cutting tools (expensed)        	FR10	S	120,00	1	EUR
+	CS-TOOLS          	HIBE		EA	Carbide cutting tools (expensed)        	US10	S	130,00	1	USD
+	CS-CHEM           	HIBE		L	Anodising / passivation chemicals       	FR10	S	14,00	1	EUR
+	CS-CHEM           	HIBE		L	Anodising / passivation chemicals       	US10	S	15,00	1	USD
+	HX-1001           	FERT	SL200	EA	Wing-to-pylon bracket, titanium         	FR10	S	982,62	1	EUR
+	HX-1002           	FERT	SL200	EA	Fuselage frame fitting                  	FR10	S	493,37	1	EUR
+	HX-1003           	FERT	WB9	EA	Actuator housing                        	FR10	S	965,62	1	EUR
+	HX-1004           	FERT	WB9	EA	Landing-gear door hinge assembly        	FR10	S	574,49	1	EUR
+	HX-2001           	HALB	WB9	EA	Hinge arm (sub-part of HX-1004)         	FR10	S	167,38	1	EUR
+	HX-1101           	FERT	BJ7	EA	Wing spar fitting                       	US10	S	739,54	1	USD
+	HX-1102           	FERT	SL200	EA	Seat track segment, titanium            	US10	S	414,06	1	USD

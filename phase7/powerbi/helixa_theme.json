@@ -1,0 +1,78 @@
+{
+  "name": "Helixa cockpit",
+  "dataColors": [
+    "#257de0",
+    "#f47230",
+    "#00b894",
+    "#f2a600",
+    "#ee7fac",
+    "#008a17",
+    "#6a4ce2",
+    "#ec4647"
+  ],
+  "good": "#257de0",
+  "bad": "#ec4647",
+  "neutral": "#8a8a8a",
+  "maximum": "#257de0",
+  "center": "#efefef",
+  "minimum": "#ec4647",
+  "background": "#ffffff",
+  "foreground": "#191919",
+  "tableAccent": "#257de0",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#191919"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#666666"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#191919"
+    }
+  },
+  "visualStyles": {
+    "waterfallChart": {
+      "*": {
+        "sentimentColors": [
+          {
+            "increaseFill": {
+              "solid": {
+                "color": "#257de0"
+              }
+            },
+            "decreaseFill": {
+              "solid": {
+                "color": "#ec4647"
+              }
+            },
+            "totalFill": {
+              "solid": {
+                "color": "#8a8a8a"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#f7f7f7"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

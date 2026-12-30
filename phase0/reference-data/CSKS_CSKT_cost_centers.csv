@@ -1,0 +1,20 @@
+KOKRS,KOSTL,DATAB,DATBI,BUKRS,KOSAR,VERAK,KTEXT,GUESS
+HX00,410100,01.01.2020,31.12.9999,FR01,P,Responsable atelier usinage,Usinage 5 axes,N
+HX00,410200,01.01.2020,31.12.9999,FR01,P,Responsable atelier usinage,Usinage 3 axes et tournage,N
+HX00,410300,01.01.2020,31.12.9999,FR01,P,Responsable traitement de surface,Traitement de surface,N
+HX00,410400,01.01.2020,31.12.9999,FR01,P,Responsable assemblage,Assemblage,N
+HX00,420100,01.01.2020,31.12.9999,FR01,S,Responsable maintenance,Maintenance,N
+HX00,420200,01.01.2020,31.12.9999,FR01,S,Responsable qualité,Qualité et CND,N
+HX00,420300,01.01.2020,31.12.9999,FR01,S,Responsable méthodes,Méthodes / industrialisation,N
+HX00,430100,01.01.2020,31.12.9999,FR01,S,Responsable logistique,Logistique et magasin,N
+HX00,490100,01.01.2020,31.12.9999,FR01,A,Directeur d'usine,Direction usine,N
+HX00,490200,01.01.2020,31.12.9999,FR01,A,DAF,Finance et contrôle de gestion,N
+HX00,490300,01.01.2020,31.12.9999,FR01,A,RRH,Ressources humaines,N
+HX00,490400,01.01.2020,31.12.9999,FR01,A,Responsable IT,Informatique,N
+HX00,510100,01.01.2020,31.12.9999,US01,P,Machining manager,Machining 5-axis,N
+HX00,510200,01.01.2020,31.12.9999,US01,P,Machining manager,Machining 3-axis,N
+HX00,510300,01.01.2020,31.12.9999,US01,P,Surface treatment lead,Surface treatment,N
+HX00,520100,01.01.2020,31.12.9999,US01,S,Maintenance manager,Maintenance,N
+HX00,520200,01.01.2020,31.12.9999,US01,S,Quality manager,Quality and NDT,N
+HX00,530100,01.01.2020,31.12.9999,US01,S,Logistics manager,Logistics and warehouse,N
+HX00,590100,01.01.2020,31.12.9999,US01,A,Plant controller,Plant management and finance,N

@@ -1,0 +1,20 @@
+﻿cost_center,cost_center_name,company_code,responsible,file,deadline
+410100,Usinage 5 axes,FR01,Responsable atelier,BUD2027_410100_Usinage_5_axes.xlsx,2026-12-18
+410200,Usinage 3 axes et to,FR01,Responsable atelier,BUD2027_410200_Usinage_3_axes_et_to.xlsx,2026-12-18
+410300,Traitement de surfac,FR01,Responsable traiteme,BUD2027_410300_Traitement_de_surfac.xlsx,2026-12-18
+410400,Assemblage,FR01,Responsable assembla,BUD2027_410400_Assemblage.xlsx,2026-12-18
+420100,Maintenance,FR01,Responsable maintena,BUD2027_420100_Maintenance.xlsx,2026-12-18
+420200,Qualité et CND,FR01,Responsable qualité,BUD2027_420200_Qualite_et_CND.xlsx,2026-12-18
+420300,Méthodes / industria,FR01,Responsable méthodes,BUD2027_420300_Methodes_-_industria.xlsx,2026-12-18
+430100,Logistique et magasi,FR01,Responsable logistiq,BUD2027_430100_Logistique_et_magasi.xlsx,2026-12-18
+490100,Direction usine,FR01,Directeur d'usine,BUD2027_490100_Direction_usine.xlsx,2026-12-18
+490200,Finance et contrôle,FR01,DAF,BUD2027_490200_Finance_et_controle.xlsx,2026-12-18
+490300,Ressources humaines,FR01,RRH,BUD2027_490300_Ressources_humaines.xlsx,2026-12-18
+490400,Informatique,FR01,Responsable IT,BUD2027_490400_Informatique.xlsx,2026-12-18
+510100,Machining 5-axis,US01,Machining manager,BUD2027_510100_Machining_5-axis.xlsx,2026-12-18
+510200,Machining 3-axis,US01,Machining manager,BUD2027_510200_Machining_3-axis.xlsx,2026-12-18
+510300,Surface treatment,US01,Surface treatment le,BUD2027_510300_Surface_treatment.xlsx,2026-12-18
+520100,Maintenance,US01,Maintenance manager,BUD2027_520100_Maintenance.xlsx,2026-12-18
+520200,Quality and NDT,US01,Quality manager,BUD2027_520200_Quality_and_NDT.xlsx,2026-12-18
+530100,Logistics and wareho,US01,Logistics manager,BUD2027_530100_Logistics_and_wareho.xlsx,2026-12-18
+590100,Plant management and,US01,Plant controller,BUD2027_590100_Plant_management_and.xlsx,2026-12-18

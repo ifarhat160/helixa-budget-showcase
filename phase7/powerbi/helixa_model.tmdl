@@ -1,0 +1,1664 @@
+createOrReplace
+
+	/// Folder with the Parquet files of step 1 (Home > Transform data > Edit parameters to change it)
+	expression DataFolder = "C:\helixa-budget-showcase\phase7\powerbi_data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+		annotation PBI_ResultType = Text
+
+	/// One row per month (2025 to 2027). Link facts on period_key.
+	table dim_date
+
+		/// Month as yyyymm (e.g. 202706). Key to dim_date.
+		column period_key
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: period_key
+
+		/// Year.
+		column fiscal_year
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: fiscal_year
+
+		/// Month number 1 to 12.
+		column period
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: period
+
+		/// First day of the month (a real date for Power BI axes).
+		column month_start
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: month_start
+
+		/// Q1 to Q4.
+		column quarter
+			dataType: string
+			summarizeBy: none
+			sourceColumn: quarter
+
+		/// Month as mm.yyyy, like in SAP.
+		column period_label
+			dataType: string
+			summarizeBy: none
+			sortByColumn: period_key
+			sourceColumn: period_label
+
+		/// Month as 'Jun 2027'.
+		column month_name
+			dataType: string
+			summarizeBy: none
+			sortByColumn: period_key
+			sourceColumn: month_name
+
+		/// Month as 'Jun'.
+		column month_short
+			dataType: string
+			summarizeBy: none
+			sortByColumn: period
+			sourceColumn: month_short
+
+		/// True for the 2027 months already closed (year to date).
+		column is_ytd
+			dataType: boolean
+			summarizeBy: none
+			sourceColumn: is_ytd
+
+		/// history (before 2027), actual (2027 closed months) or forecast (2027 months to come).
+		column month_status
+			dataType: string
+			summarizeBy: none
+			sourceColumn: month_status
+
+		partition dim_date = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\dim_date.parquet"))
+					in
+					    Source
+
+	/// The two company codes: FR01 (EUR) and US01 (USD).
+	table dim_company
+
+		/// SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+		column company_code
+			dataType: string
+			summarizeBy: none
+			sourceColumn: company_code
+
+		/// Company name.
+		column company_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: company_name
+
+		/// City.
+		column city
+			dataType: string
+			summarizeBy: none
+			sourceColumn: city
+
+		/// Country.
+		column country
+			dataType: string
+			summarizeBy: none
+			sourceColumn: country
+
+		/// Currency code.
+		column currency
+			dataType: string
+			summarizeBy: none
+			sourceColumn: currency
+
+		partition dim_company = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\dim_company.parquet"))
+					in
+					    Source
+
+	/// The 19 cost centers, with their company and category.
+	table dim_cost_center
+
+		/// SAP cost center number.
+		column cost_center
+			dataType: string
+			summarizeBy: none
+			sourceColumn: cost_center
+
+		/// Cost center name (SAP short text, 20 characters).
+		column cost_center_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: cost_center_name
+
+		/// Number + name, for slicers.
+		column cost_center_label
+			dataType: string
+			summarizeBy: none
+			sourceColumn: cost_center_label
+
+		/// SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+		column company_code
+			dataType: string
+			summarizeBy: none
+			sourceColumn: company_code
+
+		/// P production, S support, A administration.
+		column category
+			dataType: string
+			summarizeBy: none
+			sourceColumn: category
+
+		/// Category in words.
+		column category_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: category_name
+
+		/// Person responsible (SAP short text).
+		column responsible
+			dataType: string
+			summarizeBy: none
+			sourceColumn: responsible
+
+		partition dim_cost_center = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\dim_cost_center.parquet"))
+					in
+					    Source
+
+	/// General ledger accounts and the P&L line they belong to.
+	table dim_account
+
+		/// General ledger account.
+		column account
+			dataType: string
+			summarizeBy: none
+			sourceColumn: account
+
+		/// Account name.
+		column account_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: account_name
+
+		/// Number + name, for slicers.
+		column account_label
+			dataType: string
+			summarizeBy: none
+			sourceColumn: account_label
+
+		/// P primary cost/revenue, N financial, S secondary (internal allocation).
+		column account_type
+			dataType: string
+			summarizeBy: none
+			sourceColumn: account_type
+
+		/// P&L line: Revenue, Material, Subcontracting, Labour, Overheads, Depreciation, FX result, Internal allocation.
+		column reporting_line
+			dataType: string
+			summarizeBy: none
+			sortByColumn: line_order
+			sourceColumn: reporting_line
+
+		/// Sort order of the P&L lines (use 'Sort by column').
+		column line_order
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: line_order
+
+		/// True for accounts counted in the result (internal allocations net to 0 per company).
+		column in_result
+			dataType: boolean
+			summarizeBy: none
+			sourceColumn: in_result
+
+		partition dim_account = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\dim_account.parquet"))
+					in
+					    Source
+
+	/// Products and raw materials per plant (key = material|plant).
+	table dim_material
+
+		/// material|plant. Key to dim_material.
+		column material_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: material_key
+
+		/// SAP material number.
+		column material
+			dataType: string
+			summarizeBy: none
+			sourceColumn: material
+
+		/// SAP plant.
+		column plant
+			dataType: string
+			summarizeBy: none
+			sourceColumn: plant
+
+		/// Material description.
+		column material_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: material_name
+
+		/// Number + name, for slicers.
+		column material_label
+			dataType: string
+			summarizeBy: none
+			sourceColumn: material_label
+
+		/// FERT finished product, ROH raw material, ...
+		column material_type
+			dataType: string
+			summarizeBy: none
+			sourceColumn: material_type
+
+		/// Aircraft program the product belongs to.
+		column program
+			dataType: string
+			summarizeBy: none
+			sourceColumn: program
+
+		/// Unit of measure.
+		column unit
+			dataType: string
+			summarizeBy: none
+			sourceColumn: unit
+
+		/// SAP standard price per unit, local currency.
+		column standard_price
+			dataType: double
+			formatString: #,##0.00
+			summarizeBy: none
+			sourceColumn: standard_price
+
+		/// Currency code.
+		column currency
+			dataType: string
+			summarizeBy: none
+			sourceColumn: currency
+
+		partition dim_material = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\dim_material.parquet"))
+					in
+					    Source
+
+	/// Machines groups with their hourly rate and capacity.
+	table dim_work_center
+
+		/// SAP work center (machine group).
+		column work_center
+			dataType: string
+			summarizeBy: none
+			sourceColumn: work_center
+
+		/// SAP plant.
+		column plant
+			dataType: string
+			summarizeBy: none
+			sourceColumn: plant
+
+		/// Work center name.
+		column work_center_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: work_center_name
+
+		/// SAP cost center number.
+		column cost_center
+			dataType: string
+			summarizeBy: none
+			sourceColumn: cost_center
+
+		/// Machine hour rate, local currency.
+		column hourly_rate
+			dataType: double
+			formatString: #,##0.00
+			summarizeBy: none
+			sourceColumn: hourly_rate
+
+		/// Currency code.
+		column currency
+			dataType: string
+			summarizeBy: none
+			sourceColumn: currency
+
+		/// Number of machines.
+		column machines
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: machines
+
+		/// Machine hours available per month.
+		column monthly_capacity_hours
+			dataType: double
+			formatString: #,##0
+			summarizeBy: none
+			sourceColumn: monthly_capacity_hours
+
+		partition dim_work_center = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\dim_work_center.parquet"))
+					in
+					    Source
+
+	/// Actuals, budget versions and reforecasts, in a logical order.
+	table dim_version
+
+		/// ACT = actuals; BUD... = budget versions; RF2027_6P6 = 6+6 reforecast.
+		column version
+			dataType: string
+			summarizeBy: none
+			sortByColumn: sort_order
+			sourceColumn: version
+
+		/// Version in words.
+		column version_name
+			dataType: string
+			summarizeBy: none
+			sortByColumn: sort_order
+			sourceColumn: version_name
+
+		/// actual, budget or forecast.
+		column version_type
+			dataType: string
+			summarizeBy: none
+			sourceColumn: version_type
+
+		/// Logical order of the versions (use 'Sort by column').
+		column sort_order
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: sort_order
+
+		partition dim_version = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\dim_version.parquet"))
+					in
+					    Source
+
+	/// The 13 variance causes, their label and their step in the bridge.
+	table dim_variance_type
+
+		/// Technical name of the cause (Phase 6).
+		column variance_type
+			dataType: string
+			summarizeBy: none
+			sourceColumn: variance_type
+
+		/// Cause in words.
+		column cause
+			dataType: string
+			summarizeBy: none
+			sourceColumn: cause
+
+		/// Step of the budget -> actual bridge the cause belongs to.
+		column bridge_step
+			dataType: string
+			summarizeBy: none
+			sortByColumn: step_order
+			sourceColumn: bridge_step
+
+		/// Order of the bridge steps (0 = budget result, 11 = actual result).
+		column step_order
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: step_order
+
+		partition dim_variance_type = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\dim_variance_type.parquet"))
+					in
+					    Source
+
+	/// Every P&L line per month: actuals, budgets and reforecasts.
+	table fact_pnl
+
+		/// Actual result in EUR (revenue +, costs -). Put a P&L line or an account on rows to see that line.
+		measure Actual = CALCULATE ( SUM ( fact_pnl[result_eur] ), dim_version[version] = "ACT" )
+			formatString: #,##0
+			displayFolder: 1 P&L
+
+		/// Approved budget BUD2027_FINAL, EUR.
+		measure Budget = CALCULATE ( SUM ( fact_pnl[result_eur] ), dim_version[version] = "BUD2027_FINAL" )
+			formatString: #,##0
+			displayFolder: 1 P&L
+
+		/// 6+6 reforecast RF2027_6P6: actual January-June + forecast July-December, EUR.
+		measure Reforecast = CALCULATE ( SUM ( fact_pnl[result_eur] ), dim_version[version] = "RF2027_6P6" )
+			formatString: #,##0
+			displayFolder: 1 P&L
+
+		/// Budget 2026, EUR.
+		measure 'Budget 2026' = CALCULATE ( SUM ( fact_pnl[result_eur] ), dim_version[version] = "BUD2026" )
+			formatString: #,##0
+			displayFolder: 1 P&L
+
+		/// Any version: use with dim_version on columns or in a slicer.
+		measure 'Version amount' = SUM ( fact_pnl[result_eur] )
+			formatString: #,##0
+			displayFolder: 1 P&L
+
+		/// Reforecast of the months still to come only (for a dashed line next to the actuals).
+		measure Forecast = CALCULATE ( [Reforecast], KEEPFILTERS ( dim_date[month_status] = "forecast" ) )
+			formatString: #,##0
+			displayFolder: 1 P&L
+
+		/// Actual of the closed 2027 months.
+		measure 'Actual YTD' = CALCULATE ( [Actual], KEEPFILTERS ( dim_date[is_ytd] = TRUE () ) )
+			formatString: #,##0
+			displayFolder: 2 Year to date
+
+		/// Budget of the same months.
+		measure 'Budget YTD' = CALCULATE ( [Budget], KEEPFILTERS ( dim_date[is_ytd] = TRUE () ) )
+			formatString: #,##0
+			displayFolder: 2 Year to date
+
+		/// Actual - budget year to date: + favourable, - unfavourable (works for revenue and costs).
+		measure 'Var YTD' = [Actual YTD] - [Budget YTD]
+			formatString: #,##0
+			displayFolder: 2 Year to date
+
+		/// Var YTD / budget YTD.
+		measure 'Var YTD %' = DIVIDE ( [Var YTD], ABS ( [Budget YTD] ) )
+			formatString: 0.0%
+			displayFolder: 2 Year to date
+
+		/// Actual of the same months one year earlier.
+		measure 'Actual 2026 same months' = VAR last_month = MAX ( meta[as_of_period] ) - 202700 RETURN CALCULATE ( [Actual], dim_date[fiscal_year] = 2026, dim_date[period] <= last_month )
+			formatString: #,##0
+			displayFolder: 2 Year to date
+
+		/// Budget of the whole year.
+		measure 'Budget FY' = CALCULATE ( [Budget], dim_date[fiscal_year] = 2027 )
+			formatString: #,##0
+			displayFolder: 3 Full year
+
+		/// Full-year landing: actual H1 + forecast H2.
+		measure 'Landing FY' = CALCULATE ( [Reforecast], dim_date[fiscal_year] = 2027 )
+			formatString: #,##0
+			displayFolder: 3 Full year
+
+		/// Landing - budget, full year.
+		measure 'Landing vs Budget' = [Landing FY] - [Budget FY]
+			formatString: #,##0
+			displayFolder: 3 Full year
+
+		/// Landing vs budget in % of the budget.
+		measure 'Landing vs Budget %' = DIVIDE ( [Landing vs Budget], ABS ( [Budget FY] ) )
+			formatString: 0.0%
+			displayFolder: 3 Full year
+
+		/// Revenue, actual year to date.
+		measure 'Revenue Actual YTD' = CALCULATE ( [Actual YTD], dim_account[reporting_line] = "Revenue" )
+			formatString: #,##0
+			displayFolder: 4 Revenue
+
+		/// Revenue, budget year to date.
+		measure 'Revenue Budget YTD' = CALCULATE ( [Budget YTD], dim_account[reporting_line] = "Revenue" )
+			formatString: #,##0
+			displayFolder: 4 Revenue
+
+		/// Revenue, full-year landing.
+		measure 'Revenue Landing FY' = CALCULATE ( [Landing FY], dim_account[reporting_line] = "Revenue" )
+			formatString: #,##0
+			displayFolder: 4 Revenue
+
+		/// Result / revenue, actual year to date.
+		measure 'Return on sales YTD' = DIVIDE ( [Actual YTD], [Revenue Actual YTD] )
+			formatString: 0.0%
+			displayFolder: 4 Revenue
+
+		/// Variance causes (Phase 6): + favourable, - unfavourable. Add up to Var YTD.
+		measure Variance = SUM ( fact_variance[amount_eur] )
+			formatString: #,##0
+			displayFolder: 5 Variances
+
+		/// Favourable variance lines only.
+		measure Favourable = CALCULATE ( [Variance], KEEPFILTERS ( fact_variance[amount_eur] > 0 ) )
+			formatString: #,##0
+			displayFolder: 5 Variances
+
+		/// Unfavourable variance lines only.
+		measure Unfavourable = CALCULATE ( [Variance], KEEPFILTERS ( fact_variance[amount_eur] < 0 ) )
+			formatString: #,##0
+			displayFolder: 5 Variances
+
+		/// Bridge step amount, year to date (both companies added up unless a company is selected).
+		measure 'Bridge amount' = SUM ( fact_bridge[amount_eur] )
+			formatString: #,##0
+			displayFolder: 5 Variances
+
+		/// Share of a cause in the total variance.
+		measure 'Variance share' = DIVIDE ( [Variance], CALCULATE ( [Variance], ALL ( dim_variance_type ) ) )
+			formatString: 0.0%
+			displayFolder: 5 Variances
+
+		/// Driver-based proposal (Phase 3).
+		measure 'Budget DRV' = CALCULATE ( SUM ( fact_pnl[result_eur] ), dim_version[version] = "BUD2027_DRV" )
+			formatString: #,##0
+			displayFolder: 6 Budget cycle
+
+		/// Managers' first draft (Phase 4).
+		measure 'Budget V1' = CALCULATE ( SUM ( fact_pnl[result_eur] ), dim_version[version] = "BUD2027_V1" )
+			formatString: #,##0
+			displayFolder: 6 Budget cycle
+
+		/// After the AI challenge (Phases 5-6).
+		measure 'Budget V2' = CALCULATE ( SUM ( fact_pnl[result_eur] ), dim_version[version] = "BUD2027_V2" )
+			formatString: #,##0
+			displayFolder: 6 Budget cycle
+
+		/// Budget lines the AI challenger questioned.
+		measure 'Challenged lines' = CALCULATE ( COUNTROWS ( fact_challenge ), fact_challenge[verdict] = "challenge" )
+			formatString: 0
+			displayFolder: 6 Budget cycle
+
+		/// Changed budget lines reviewed.
+		measure 'Lines reviewed' = COUNTROWS ( fact_challenge )
+			formatString: 0
+			displayFolder: 6 Budget cycle
+
+		/// Good parts confirmed.
+		measure 'Good parts' = SUM ( fact_production[good_quantity] )
+			formatString: #,##0
+			displayFolder: 7 Operations
+
+		/// Scrapped parts.
+		measure 'Scrap parts' = SUM ( fact_production[scrap_quantity] )
+			formatString: #,##0
+			displayFolder: 7 Operations
+
+		/// Scrap / (good + scrap).
+		measure 'Scrap rate' = DIVIDE ( [Scrap parts], [Good parts] + [Scrap parts] )
+			formatString: 0.0%
+			displayFolder: 7 Operations
+
+		/// Scrap rate in the 2027 production plan.
+		measure 'Budget scrap rate' = DIVIDE ( SUM ( fact_production_plan[production_qty] ) - SUM ( fact_production_plan[demand_qty] ), SUM ( fact_production_plan[production_qty] ) )
+			formatString: 0.0%
+			displayFolder: 7 Operations
+
+		/// Machine hours booked.
+		measure 'Machine hours' = SUM ( fact_machine_efficiency[actual_hours] )
+			formatString: #,##0
+			displayFolder: 7 Operations
+
+		/// Standard hours for the parts made.
+		measure 'Standard hours' = SUM ( fact_machine_efficiency[std_hours] )
+			formatString: #,##0
+			displayFolder: 7 Operations
+
+		/// Standard / actual hours: 100% = on standard, below = slower.
+		measure 'Efficiency %' = DIVIDE ( SUM ( fact_machine_efficiency[std_hours] ), SUM ( fact_machine_efficiency[actual_hours] ) )
+			formatString: 0.0%
+			displayFolder: 7 Operations
+
+		/// Hours lost or saved x activity rate, EUR (operational view, not in the result).
+		measure 'Efficiency value' = SUM ( fact_machine_efficiency[efficiency_value_eur] )
+			formatString: #,##0
+			displayFolder: 7 Operations
+
+		/// Title text: the last closed month.
+		measure 'As of' = "Actuals to " & SELECTEDVALUE ( meta[as_of_label] )
+			displayFolder: 8 Labels
+
+		/// ACT = actuals; BUD... = budget versions; RF2027_6P6 = 6+6 reforecast.
+		column version
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: version
+
+		/// SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+		column company_code
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: company_code
+
+		/// Month as yyyymm (e.g. 202706). Key to dim_date.
+		column period_key
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: period_key
+
+		/// General ledger account.
+		column account
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: account
+
+		/// SAP cost center number.
+		column cost_center
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: cost_center
+
+		/// material|plant. Key to dim_material.
+		column material_key
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: material_key
+
+		/// SAP material number.
+		column material
+			dataType: string
+			summarizeBy: none
+			sourceColumn: material
+
+		/// SAP plant.
+		column plant
+			dataType: string
+			summarizeBy: none
+			sourceColumn: plant
+
+		/// Amount in local currency (SAP sign: revenue -, costs +; in fact_variance: + favourable).
+		column amount_local
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: amount_local
+
+		/// EUR for FR01, USD for US01.
+		column local_currency
+			dataType: string
+			summarizeBy: none
+			sourceColumn: local_currency
+
+		/// Amount in EUR. fact_pnl: SAP sign. Variance tables: + favourable, - unfavourable.
+		column amount_eur
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: amount_eur
+
+		/// Effect on the result in EUR: revenue +, costs -. SUM = result.
+		column result_eur
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: result_eur
+
+		/// Quantity (units sold, kg, hours, FTE...).
+		column quantity
+			dataType: double
+			formatString: #,##0.0
+			summarizeBy: sum
+			sourceColumn: quantity
+
+		/// Unit of measure.
+		column unit
+			dataType: string
+			summarizeBy: none
+			sourceColumn: unit
+
+		partition fact_pnl = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\fact_pnl.parquet"))
+					in
+					    Source
+
+	/// Actual - budget 2027 split into 13 causes, per month (Phase 6).
+	table fact_variance
+
+		/// SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+		column company_code
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: company_code
+
+		/// Month as yyyymm (e.g. 202706). Key to dim_date.
+		column period_key
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: period_key
+
+		/// General ledger account.
+		column account
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: account
+
+		/// SAP cost center number.
+		column cost_center
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: cost_center
+
+		/// What the variance is about: a product, a material or empty.
+		column object
+			dataType: string
+			summarizeBy: none
+			sourceColumn: object
+
+		/// Technical name of the cause (Phase 6).
+		column variance_type
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: variance_type
+
+		/// Amount in local currency (SAP sign: revenue -, costs +; in fact_variance: + favourable).
+		column amount_local
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: amount_local
+
+		/// Amount in EUR. fact_pnl: SAP sign. Variance tables: + favourable, - unfavourable.
+		column amount_eur
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: amount_eur
+
+		partition fact_variance = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\fact_variance.parquet"))
+					in
+					    Source
+
+	/// Budget result -> 10 steps -> actual result, year to date, per company (waterfall; group = FR01 + US01).
+	table fact_bridge
+
+		/// SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+		column company_code
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: company_code
+
+		/// Order of the bridge steps (0 = budget result, 11 = actual result).
+		column step_order
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: step_order
+
+		/// Bridge step in words.
+		column step
+			dataType: string
+			summarizeBy: none
+			sortByColumn: step_order
+			sourceColumn: step
+
+		/// Amount in EUR. fact_pnl: SAP sign. Variance tables: + favourable, - unfavourable.
+		column amount_eur
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: amount_eur
+
+		partition fact_bridge = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\fact_bridge.parquet"))
+					in
+					    Source
+
+	/// The 10 biggest causes year to date, with one sentence each.
+	table fact_top_causes
+
+		/// 1 = biggest cause in absolute value.
+		column rank
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: rank
+
+		/// SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+		column company_code
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: company_code
+
+		/// Cause in words.
+		column cause
+			dataType: string
+			summarizeBy: none
+			sourceColumn: cause
+
+		/// General ledger account.
+		column account
+			dataType: string
+			summarizeBy: none
+			sourceColumn: account
+
+		/// SAP cost center number.
+		column cost_center
+			dataType: string
+			summarizeBy: none
+			sourceColumn: cost_center
+
+		/// What the variance is about: a product, a material or empty.
+		column object
+			dataType: string
+			summarizeBy: none
+			sourceColumn: object
+
+		/// Amount in EUR. fact_pnl: SAP sign. Variance tables: + favourable, - unfavourable.
+		column amount_eur
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: amount_eur
+
+		/// One sentence with the driver figures (units, prices, FTE).
+		column explanation
+			dataType: string
+			summarizeBy: none
+			sourceColumn: explanation
+
+		partition fact_top_causes = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\fact_top_causes.parquet"))
+					in
+					    Source
+
+	/// Budget, actual H1, forecast H2 and full-year landing per company.
+	table fact_reforecast_summary
+
+		/// SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+		column company_code
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: company_code
+
+		/// Full-year budget revenue, EUR.
+		column budget_revenue
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: budget_revenue
+
+		/// Full-year landing revenue (actual H1 + forecast H2), EUR.
+		column landing_revenue
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: landing_revenue
+
+		/// Full-year budget result, EUR.
+		column budget_result
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: budget_result
+
+		/// Actual result January to June, EUR.
+		column actual_h1
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: actual_h1
+
+		/// Forecast result July to December, EUR.
+		column forecast_h2
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: forecast_h2
+
+		/// Full-year landing result, EUR.
+		column landing_result
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: landing_result
+
+		/// Landing result - budget result, EUR.
+		column gap
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: gap
+
+		partition fact_reforecast_summary = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\fact_reforecast_summary.parquet"))
+					in
+					    Source
+
+	/// Effect of each reforecast assumption on the H2 result.
+	table fact_reforecast_effects
+
+		/// SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+		column company_code
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: company_code
+
+		/// Reforecast driver (volume, price, headcount ...).
+		column driver
+			dataType: string
+			summarizeBy: none
+			sourceColumn: driver
+
+		/// Effect on the H2 result vs budget, EUR.
+		column effect_eur
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: effect_eur
+
+		partition fact_reforecast_effects = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\fact_reforecast_effects.parquet"))
+					in
+					    Source
+
+	/// What H1 taught: driver, budget value, latest value, factor.
+	table fact_reforecast_assumptions
+
+		/// Reforecast driver (volume, price, headcount ...).
+		column driver
+			dataType: string
+			summarizeBy: none
+			sourceColumn: driver
+
+		/// SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+		column company_code
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: company_code
+
+		/// What the factor applies to (product, material, cost center ...).
+		column scope
+			dataType: string
+			summarizeBy: none
+			sourceColumn: scope
+
+		/// Value in the budget.
+		column budget_value
+			dataType: double
+			formatString: #,##0.00
+			summarizeBy: none
+			sourceColumn: budget_value
+
+		/// Value seen in H1 (or Q2, or June).
+		column latest_value
+			dataType: double
+			formatString: #,##0.00
+			summarizeBy: none
+			sourceColumn: latest_value
+
+		/// latest / budget, applied to July-December.
+		column factor
+			dataType: double
+			formatString: 0.000
+			summarizeBy: none
+			sourceColumn: factor
+
+		/// Why (or why not) the factor is used.
+		column basis
+			dataType: string
+			summarizeBy: none
+			sourceColumn: basis
+
+		partition fact_reforecast_assumptions = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\fact_reforecast_assumptions.parquet"))
+					in
+					    Source
+
+	/// Machine hours actual vs standard per work center and month (2027).
+	table fact_machine_efficiency
+
+		/// SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+		column company_code
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: company_code
+
+		/// Month as yyyymm (e.g. 202706). Key to dim_date.
+		column period_key
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: period_key
+
+		/// SAP work center (machine group).
+		column work_center
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: work_center
+
+		/// SAP cost center number.
+		column cost_center
+			dataType: string
+			summarizeBy: none
+			sourceColumn: cost_center
+
+		/// Machine hours booked.
+		column actual_hours
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: actual_hours
+
+		/// Standard hours for the good parts made.
+		column std_hours
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: std_hours
+
+		/// Standard hours including the budget scrap.
+		column flex_hours
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: flex_hours
+
+		/// 2027 activity rate per machine hour, local currency.
+		column rate_2027
+			dataType: double
+			formatString: #,##0.00
+			summarizeBy: none
+			sourceColumn: rate_2027
+
+		/// Standard - actual hours: + faster than standard, - hours lost.
+		column efficiency_hours
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: efficiency_hours
+
+		/// Flexed - standard hours: - = hours spent on scrap above the budget rate.
+		column yield_hours
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: yield_hours
+
+		/// Efficiency hours x activity rate, EUR: + favourable (operational view, not in the result).
+		column efficiency_value_eur
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: efficiency_value_eur
+
+		/// Yield hours valued at the activity rate, EUR.
+		column yield_value_eur
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: yield_value_eur
+
+		/// Efficiency hours / standard hours x 100: 0 = on standard, -13.5 = 13.5% slower.
+		column efficiency_pct
+			dataType: double
+			formatString: 0.0
+			summarizeBy: none
+			sourceColumn: efficiency_pct
+
+		partition fact_machine_efficiency = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\fact_machine_efficiency.parquet"))
+					in
+					    Source
+
+	/// Good parts, scrap and hours per month, work center and material (actuals).
+	table fact_production
+
+		/// Month as yyyymm (e.g. 202706). Key to dim_date.
+		column period_key
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: period_key
+
+		/// SAP plant.
+		column plant
+			dataType: string
+			summarizeBy: none
+			sourceColumn: plant
+
+		/// SAP work center (machine group).
+		column work_center
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: work_center
+
+		/// material|plant. Key to dim_material.
+		column material_key
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: material_key
+
+		/// SAP material number.
+		column material
+			dataType: string
+			summarizeBy: none
+			sourceColumn: material
+
+		/// Good parts confirmed.
+		column good_quantity
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: good_quantity
+
+		/// Scrapped parts confirmed.
+		column scrap_quantity
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: scrap_quantity
+
+		/// Machine hours booked.
+		column actual_hours
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: actual_hours
+
+		/// Standard hours for the confirmed parts.
+		column standard_hours
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: standard_hours
+
+		partition fact_production = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\fact_production.parquet"))
+					in
+					    Source
+
+	/// Budget 2027 production plan: demand, scrap rate, quantity to make.
+	table fact_production_plan
+
+		/// Month as yyyymm (e.g. 202706). Key to dim_date.
+		column period_key
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: period_key
+
+		/// SAP plant.
+		column plant
+			dataType: string
+			summarizeBy: none
+			sourceColumn: plant
+
+		/// material|plant. Key to dim_material.
+		column material_key
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: material_key
+
+		/// SAP material number.
+		column material
+			dataType: string
+			summarizeBy: none
+			sourceColumn: material
+
+		/// FERT finished product, ROH raw material, ...
+		column material_type
+			dataType: string
+			summarizeBy: none
+			sourceColumn: material_type
+
+		/// Parts to deliver (sales plan).
+		column demand_qty
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: demand_qty
+
+		/// Budget scrap rate.
+		column scrap_rate
+			dataType: double
+			formatString: 0.0%
+			summarizeBy: none
+			sourceColumn: scrap_rate
+
+		/// Parts to make including scrap.
+		column production_qty
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: production_qty
+
+		partition fact_production_plan = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\fact_production_plan.parquet"))
+					in
+					    Source
+
+	/// Budget 2027 result per version: DRV -> V1 -> V2 -> FINAL (k EUR).
+	table fact_budget_cascade
+
+		/// ACT = actuals; BUD... = budget versions; RF2027_6P6 = 6+6 reforecast.
+		column version
+			dataType: string
+			summarizeBy: none
+			sourceColumn: version
+
+		/// Logical order of the versions (use 'Sort by column').
+		column sort_order
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: sort_order
+
+		/// Revenue, k EUR.
+		column revenue_k_eur
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: revenue_k_eur
+
+		/// Costs, k EUR.
+		column costs_k_eur
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: costs_k_eur
+
+		/// Result, k EUR.
+		column result_k_eur
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: result_k_eur
+
+		partition fact_budget_cascade = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\fact_budget_cascade.parquet"))
+					in
+					    Source
+
+	/// The AI challenger's verdict on each changed budget line (Phase 5).
+	table fact_challenge
+
+		/// Budget line: cost center-account-n1 or -new.
+		column line_id
+			dataType: string
+			summarizeBy: none
+			sourceColumn: line_id
+
+		/// SAP cost center number.
+		column cost_center
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: cost_center
+
+		/// SAP company code: FR01 or US01 (the group = both added up). Key to dim_company.
+		column company_code
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: company_code
+
+		/// Currency code.
+		column currency
+			dataType: string
+			summarizeBy: none
+			sourceColumn: currency
+
+		/// General ledger account.
+		column account
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: account
+
+		/// n1 = line that existed in 2026, new = line added by the manager.
+		column line_kind
+			dataType: string
+			summarizeBy: none
+			sourceColumn: line_kind
+
+		/// Driver-based proposal for the year, local currency.
+		column total_drv
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: total_drv
+
+		/// Manager's figure (V1) for the year, local currency.
+		column total_v1
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: total_v1
+
+		/// V1 - DRV, local currency.
+		column change
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: change
+
+		/// V1 - DRV, EUR.
+		column change_eur
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: change_eur
+
+		/// Manager's justification.
+		column comment
+			dataType: string
+			summarizeBy: none
+			sourceColumn: comment
+
+		/// accept or challenge.
+		column verdict
+			dataType: string
+			summarizeBy: none
+			sourceColumn: verdict
+
+		/// Kind of budget game found (padding, one-off, double count ...).
+		column bias_type
+			dataType: string
+			summarizeBy: none
+			sourceColumn: bias_type
+
+		/// low, medium, high.
+		column severity
+			dataType: string
+			summarizeBy: none
+			sourceColumn: severity
+
+		/// Why the challenger accepted or challenged the line.
+		column reason
+			dataType: string
+			summarizeBy: none
+			sourceColumn: reason
+
+		/// Question sent to the manager.
+		column question_to_manager
+			dataType: string
+			summarizeBy: none
+			sourceColumn: question_to_manager
+
+		/// Amount the challenger accepts for the year, local currency.
+		column accepted_amount
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: accepted_amount
+
+		/// V1 - accepted amount, local currency.
+		column proposed_saving
+			dataType: double
+			formatString: #,##0
+			summarizeBy: sum
+			sourceColumn: proposed_saving
+
+		/// ai or rules (who decided).
+		column source
+			dataType: string
+			summarizeBy: none
+			sourceColumn: source
+
+		partition fact_challenge = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\fact_challenge.parquet"))
+					in
+					    Source
+
+	/// EUR/USD rates: budget rate and monthly actual rates.
+	table fact_fx_rate
+
+		/// average (monthly actual), closing (month end) or budget.
+		column rate_type
+			dataType: string
+			summarizeBy: none
+			sourceColumn: rate_type
+
+		/// Month as yyyymm (e.g. 202706). Key to dim_date.
+		column period_key
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: period_key
+
+		/// Date of the rate.
+		column rate_date
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: rate_date
+
+		/// From currency.
+		column from_currency
+			dataType: string
+			summarizeBy: none
+			sourceColumn: from_currency
+
+		/// To currency.
+		column to_currency
+			dataType: string
+			summarizeBy: none
+			sourceColumn: to_currency
+
+		/// Exchange rate (1 EUR = x USD).
+		column rate
+			dataType: double
+			formatString: 0.0000
+			summarizeBy: none
+			sourceColumn: rate
+
+		partition fact_fx_rate = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\fact_fx_rate.parquet"))
+					in
+					    Source
+
+	/// One row: the as-of month and the versions the cockpit compares.
+	table meta
+
+		/// Last closed month (yyyymm).
+		column as_of_period
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: as_of_period
+
+		/// Last closed month as mm.yyyy.
+		column as_of_label
+			dataType: string
+			summarizeBy: none
+			sourceColumn: as_of_label
+
+		/// Budget the cockpit compares with.
+		column budget_version
+			dataType: string
+			summarizeBy: none
+			sourceColumn: budget_version
+
+		/// Reforecast the cockpit shows.
+		column forecast_version
+			dataType: string
+			summarizeBy: none
+			sourceColumn: forecast_version
+
+		/// When this export was made.
+		column exported_at
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: exported_at
+
+		partition meta = m
+			mode: import
+			source =
+					let
+					    Source = Parquet.Document(File.Contents(DataFolder & "\meta.parquet"))
+					in
+					    Source
+
+	relationship fact_pnl_period_key_dim_date
+		fromColumn: fact_pnl.period_key
+		toColumn: dim_date.period_key
+
+	relationship fact_pnl_company_code_dim_company
+		fromColumn: fact_pnl.company_code
+		toColumn: dim_company.company_code
+
+	relationship fact_pnl_cost_center_dim_cost_center
+		fromColumn: fact_pnl.cost_center
+		toColumn: dim_cost_center.cost_center
+
+	relationship fact_pnl_account_dim_account
+		fromColumn: fact_pnl.account
+		toColumn: dim_account.account
+
+	relationship fact_pnl_material_key_dim_material
+		fromColumn: fact_pnl.material_key
+		toColumn: dim_material.material_key
+
+	relationship fact_pnl_version_dim_version
+		fromColumn: fact_pnl.version
+		toColumn: dim_version.version
+
+	relationship fact_variance_period_key_dim_date
+		fromColumn: fact_variance.period_key
+		toColumn: dim_date.period_key
+
+	relationship fact_variance_company_code_dim_company
+		fromColumn: fact_variance.company_code
+		toColumn: dim_company.company_code
+
+	relationship fact_variance_cost_center_dim_cost_center
+		fromColumn: fact_variance.cost_center
+		toColumn: dim_cost_center.cost_center
+
+	relationship fact_variance_account_dim_account
+		fromColumn: fact_variance.account
+		toColumn: dim_account.account
+
+	relationship fact_variance_variance_type_dim_variance_type
+		fromColumn: fact_variance.variance_type
+		toColumn: dim_variance_type.variance_type
+
+	relationship fact_production_period_key_dim_date
+		fromColumn: fact_production.period_key
+		toColumn: dim_date.period_key
+
+	relationship fact_production_work_center_dim_work_center
+		fromColumn: fact_production.work_center
+		toColumn: dim_work_center.work_center
+
+	relationship fact_production_material_key_dim_material
+		fromColumn: fact_production.material_key
+		toColumn: dim_material.material_key
+
+	relationship fact_production_plan_period_key_dim_date
+		fromColumn: fact_production_plan.period_key
+		toColumn: dim_date.period_key
+
+	relationship fact_production_plan_material_key_dim_material
+		fromColumn: fact_production_plan.material_key
+		toColumn: dim_material.material_key
+
+	relationship fact_machine_efficiency_period_key_dim_date
+		fromColumn: fact_machine_efficiency.period_key
+		toColumn: dim_date.period_key
+
+	relationship fact_machine_efficiency_company_code_dim_company
+		fromColumn: fact_machine_efficiency.company_code
+		toColumn: dim_company.company_code
+
+	relationship fact_machine_efficiency_work_center_dim_work_center
+		fromColumn: fact_machine_efficiency.work_center
+		toColumn: dim_work_center.work_center
+
+	relationship fact_challenge_company_code_dim_company
+		fromColumn: fact_challenge.company_code
+		toColumn: dim_company.company_code
+
+	relationship fact_challenge_cost_center_dim_cost_center
+		fromColumn: fact_challenge.cost_center
+		toColumn: dim_cost_center.cost_center
+
+	relationship fact_challenge_account_dim_account
+		fromColumn: fact_challenge.account
+		toColumn: dim_account.account
+
+	relationship fact_fx_rate_period_key_dim_date
+		fromColumn: fact_fx_rate.period_key
+		toColumn: dim_date.period_key
+
+	relationship fact_bridge_company_code_dim_company
+		fromColumn: fact_bridge.company_code
+		toColumn: dim_company.company_code
+
+	relationship fact_top_causes_company_code_dim_company
+		fromColumn: fact_top_causes.company_code
+		toColumn: dim_company.company_code
+
+	relationship fact_reforecast_summary_company_code_dim_company
+		fromColumn: fact_reforecast_summary.company_code
+		toColumn: dim_company.company_code
+
+	relationship fact_reforecast_effects_company_code_dim_company
+		fromColumn: fact_reforecast_effects.company_code
+		toColumn: dim_company.company_code
+
+	relationship fact_reforecast_assumptions_company_code_dim_company
+		fromColumn: fact_reforecast_assumptions.company_code
+		toColumn: dim_company.company_code

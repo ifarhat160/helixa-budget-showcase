@@ -1,0 +1,16 @@
+08.01.2027                    Dynamic List Display                    1
+Table:	LFA1
+Displayed Fields:	5 of 5	Fixed Columns:	0
+Exported by:	HXBATCH
+
+	LIFNR	NAME1	LAND1	KTOKK	WAERS
+	0000100001	Alpine Titane SA                   	FR	KRED	EUR
+	0000100002	Nordal Aluminium                   	FR	KRED	EUR
+	0000100003	Ferrox Alloys                      	DE	KRED	EUR
+	0000100004	Fixavia Fasteners                  	FR	KRED	EUR
+	0000100005	Carbitec Tools                     	FR	KRED	EUR
+	0000100006	Chemisurf                          	FR	KRED	EUR
+	0000100007	ThermoTreat                        	FR	KRED	EUR
+	0000200001	Alpine Titane USA                  	US	KRED	USD
+	0000200002	Nordal Aluminum Inc.               	US	KRED	USD
+	0000200003	Carbitec Tools USA                 	US	KRED	USD

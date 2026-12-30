@@ -1,0 +1,16 @@
+﻿line_id,scenario_id,category,scenario,verdict,rules_verdict,expected_label,bias_type,ai_bias_type,rules_bias_type,label_ok,effect,proposed_saving,source
+410100-622600-new,S01,bias,new_line_unexplained,challenge,challenge,new_line_unexplained,new_line_unexplained,new_line_unexplained,new_line_unexplained,True,36000.0,36000.0,ai
+410300-606300-new,S03,honest,honest_new_line,accept,accept,none,none,none,none,True,12000.0,0.0,ai
+420100-615200-n1,S05,bias,one_off_repeated,challenge,challenge,one_off_repeated,one_off_repeated,salami_slicing,one_off_repeated,True,83114.15,83114.06,ai
+420300-625100-n1,S07,bias,vague_justification,challenge,challenge,vague_justification,vague_justification,vague_justification,vague_justification,True,5272.36,5272.26,ai
+430100-606300-new,S08,bias,double_count,challenge,challenge,double_count,double_count,salami_slicing,double_count,True,10885.35,10885.35,ai
+490100-613200-n1,S09,bias,inflation_overstated,challenge,challenge,inflation_above_parameter,inflation_above_parameter,vague_justification,inflation_above_parameter,True,29520.0,29520.0,ai
+490200-622600-n1,S10,honest,honest_change,accept,accept,none,none,none,none,True,-9183.06,0.0,ai
+490400-626000-n1,S12,bias,padding,challenge,challenge,padding,padding,salami_slicing,padding,True,25676.59,25676.87,ai
+510100-615200-new,S13,bias,contingency_line,challenge,challenge,contingency_cushion,contingency_cushion,contingency_cushion,contingency_cushion,True,54000.0,54000.0,ai
+520100-615200-n1,S16,bias,round_up,challenge,challenge,rounding_up,rounding_up,salami_slicing,rounding_up,True,26343.99,26344.0,ai
+520200-611000-new,S17,honest,honest_new_line,accept,accept,none,none,none,none,True,18500.0,0.0,ai
+590100-613200-n1,S20,bias,salami,challenge,challenge,salami_slicing,salami_slicing,salami_slicing,salami_slicing,True,9840.0,9840.0,ai
+590100-622600-n1,S20,bias,salami,challenge,challenge,salami_slicing,salami_slicing,salami_slicing,salami_slicing,True,2961.67,2961.34,ai
+590100-625100-n1,S20,bias,salami,challenge,challenge,salami_slicing,salami_slicing,salami_slicing,salami_slicing,True,1507.18,1507.57,ai
+590100-626000-n1,S19,bias,year_end_spike,challenge,challenge,year_end_spending,year_end_spending,salami_slicing,year_end_spending,True,29584.53,29584.62,ai

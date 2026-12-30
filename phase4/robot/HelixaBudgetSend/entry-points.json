@@ -1,0 +1,26 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "entryPoints": [
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "04f27c46-178a-4c5b-a3a7-222f6c7c93e7",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "in_LogFile": {
+            "type": "string",
+            "x-default-expression": "\"send_log.csv\"",
+            "default": "send_log.csv"
+          },
+          "in_ListFile": {
+            "type": "string",
+            "x-default-expression": "\"send_list.csv\"",
+            "default": "send_list.csv"
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+~$*.xlsx
+config.json
+outbox/
+logs/
+# UiPath Studio working folders, for every robot in robot/
+robot/**/.local/
+robot/**/.tmh/
+robot/**/.project/
+robot/**/.screenshots/
+
+simulated_returns/
+returns/
+simulation_answer_key.csv
+robot/**/*.xaml.json

@@ -1,0 +1,114 @@
+<html><head><meta charset='utf-8'><title>Helixa data quality report</title><style>
+body { font-family: Segoe UI, Arial, sans-serif; margin: 32px; color: #222; max-width: 1100px; }
+h1 { margin-bottom: 4px; } .sub { color: #666; margin-top: 0; }
+.kpis { display: flex; gap: 16px; margin: 24px 0; }
+.kpi { border: 1px solid #ddd; border-radius: 8px; padding: 12px 20px; min-width: 150px; }
+.kpi b { display: block; font-size: 28px; }
+table { border-collapse: collapse; margin: 8px 0 24px; font-size: 13px; }
+th, td { border-bottom: 1px solid #e5e5e5; padding: 5px 10px; text-align: left; }
+th { background: #f4f4f4; } td.num { text-align: right; }
+.high { color: #b00020; font-weight: 600; } .medium { color: #b26a00; } .info { color: #555; }
+</style></head><body>
+<h1>Helixa Aerospace: data quality report</h1>
+<p class='sub'>SAP exports 01.2025 to 12.2026, FR01 and US01. Generated 25.12.2026 20:58.</p>
+<div class='kpis'>
+<div class='kpi'><b>27</b>issues found</div>
+<div class='kpi'><b>18</b>high severity</div>
+<div class='kpi'><b>20 / 5,312</b>actuals rows flagged</div>
+<div class='kpi'><b>1.29%</b>of actuals volume (|EUR|) flagged</div>
+<div class='kpi'><b>27 / 27</b>planted anomalies caught</div>
+</div>
+<h2>1. Issues by rule</h2>
+<p>EUR at stake = sum of the absolute EUR amounts of the flagged actuals rows. Rows that were removed (exact duplicates) are no longer in the actuals, so they show 0. Rules on other tables (production, stock, FX rates) have no EUR amount: left empty.</p>
+<table><tr><th>severity</th><th>rule</th><th>table</th><th>issues</th><th>eur_at_stake</th><th>meaning</th><th>action</th></tr>
+<tr><td class="high">high</td><td>decimal_shift</td><td>ACDOCA</td><td class="num">2</td><td class="num">696,823.00</td><td>Amount more than 30x the usual amount for this company + account + cost center</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>sign_error</td><td>ACDOCA</td><td class="num">1</td><td class="num">69,082.34</td><td>Revenue line with a positive amount (revenue must be negative in SAP)</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>fx_not_converted</td><td>ACDOCA</td><td class="num">1</td><td class="num">56,174.38</td><td>Group amount (EUR) does not match local amount / average EUR-USD rate</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>cost_center_company_mismatch</td><td>ACDOCA</td><td class="num">2</td><td class="num">42,359.58</td><td>Cost center belongs to another company code</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>wrong_period</td><td>ACDOCA</td><td class="num">3</td><td class="num">40,237.72</td><td>Posting period is not the month of the posting date</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>duplicate_invoice</td><td>ACDOCA</td><td class="num">3</td><td class="num">38,611.96</td><td>Same supplier invoice (supplier + reference + amount) posted on two documents</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>unknown_cost_center</td><td>ACDOCA</td><td class="num">4</td><td class="num">18,853.43</td><td>Cost center does not exist in CSKS_CSKT</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>unknown_account</td><td>ACDOCA</td><td class="num">1</td><td class="num">850.17</td><td>G/L account does not exist in SKA1_SKAT</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>hours_outlier</td><td>AFKO_AFRU</td><td class="num">1</td><td></td><td>Machine hours per unit more than 3x the routing standard</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="medium">medium</td><td>missing_cost_center</td><td>ACDOCA</td><td class="num">2</td><td class="num">38,160.12</td><td>Cost line (6xxxxx, except 601/603) without a cost center</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="medium">medium</td><td>duplicate_row</td><td>ACDOCA</td><td class="num">3</td><td class="num">0.00</td><td>Same row exported twice (same primary key)</td><td>removed (exact copy)</td></tr>
+<tr><td class="medium">medium</td><td>missing_fx_rate</td><td>TCURR</td><td class="num">1</td><td></td><td>No average (M) or closing (C) rate for a month (C rate for 09.2026)</td><td>kept, rate still missing</td></tr>
+<tr><td class="medium">medium</td><td>component_not_in_bom</td><td>MATDOC</td><td class="num">1</td><td></td><td>Material issued to a production order is not in that product&#x27;s bill of materials</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="medium">medium</td><td>unknown_work_center</td><td>AFKO_AFRU</td><td class="num">1</td><td></td><td>Work center does not exist in CRHD</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="info">info</td><td>special_period</td><td>ACDOCA</td><td class="num">1</td><td class="num">2,485.86</td><td>Special period 13-16 (year-end adjustment): report it in period 12</td><td>kept, reported in period 12</td></tr></table>
+<h2>2. Did everything load?</h2>
+<p>Rows per table. Only exact duplicate rows are removed between raw and cleaned.</p>
+<table><tr><th>table</th><th>raw</th><th>cleaned</th><th>removed</th></tr>
+<tr><td>acdoca</td><td class="num">5,314</td><td class="num">5,312</td><td class="num">2</td></tr>
+<tr><td>acdocp</td><td class="num">1,588</td><td class="num">1,588</td><td class="num">0</td></tr>
+<tr><td>afko_afru</td><td class="num">912</td><td class="num">912</td><td class="num">0</td></tr>
+<tr><td>crhd</td><td class="num">10</td><td class="num">10</td><td class="num">0</td></tr>
+<tr><td>csks_cskt</td><td class="num">19</td><td class="num">19</td><td class="num">0</td></tr>
+<tr><td>lfa1</td><td class="num">10</td><td class="num">10</td><td class="num">0</td></tr>
+<tr><td>mara_mbew</td><td class="num">18</td><td class="num">18</td><td class="num">0</td></tr>
+<tr><td>matdoc</td><td class="num">1,077</td><td class="num">1,076</td><td class="num">1</td></tr>
+<tr><td>plko_plpo</td><td class="num">19</td><td class="num">19</td><td class="num">0</td></tr>
+<tr><td>ska1_skat</td><td class="num">20</td><td class="num">20</td><td class="num">0</td></tr>
+<tr><td>stko_stpo</td><td class="num">8</td><td class="num">8</td><td class="num">0</td></tr>
+<tr><td>t001</td><td class="num">2</td><td class="num">2</td><td class="num">0</td></tr>
+<tr><td>t001w</td><td class="num">2</td><td class="num">2</td><td class="num">0</td></tr>
+<tr><td>tcurr</td><td class="num">49</td><td class="num">49</td><td class="num">0</td></tr></table>
+<h2>3. All issues</h2>
+<table><tr><th>severity</th><th>rule</th><th>table</th><th>record_key</th><th>field</th><th>value</th><th>action</th></tr>
+<tr><td class="high">high</td><td>cost_center_company_mismatch</td><td>ACDOCA</td><td>RBUKRS=FR01|GJAHR=2025|BELNR=5100000017|DOCLN=000002</td><td>RCNTR</td><td>510100</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>cost_center_company_mismatch</td><td>ACDOCA</td><td>RBUKRS=FR01|GJAHR=2026|BELNR=5100000310|DOCLN=000002</td><td>RCNTR</td><td>510100</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>decimal_shift</td><td>ACDOCA</td><td>RBUKRS=FR01|GJAHR=2025|BELNR=5100000260|DOCLN=000002</td><td>HSL</td><td>590090.0</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>decimal_shift</td><td>ACDOCA</td><td>RBUKRS=FR01|GJAHR=2026|BELNR=5100000262|DOCLN=000002</td><td>HSL</td><td>106733.0</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>duplicate_invoice</td><td>ACDOCA</td><td>RBUKRS=FR01|GJAHR=2025|BELNR=5100000321|DOCLN=000002</td><td>BELNR</td><td>5100000321</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>duplicate_invoice</td><td>ACDOCA</td><td>RBUKRS=FR01|GJAHR=2026|BELNR=5100000317|DOCLN=000002</td><td>BELNR</td><td>5100000317</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>duplicate_invoice</td><td>ACDOCA</td><td>RBUKRS=US01|GJAHR=2026|BELNR=5100000187|DOCLN=000002</td><td>BELNR</td><td>5100000187</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="medium">medium</td><td>duplicate_row</td><td>ACDOCA</td><td>RBUKRS=FR01|GJAHR=2025|BELNR=0100000062|DOCLN=000001</td><td>*</td><td></td><td>removed (exact copy)</td></tr>
+<tr><td class="medium">medium</td><td>duplicate_row</td><td>ACDOCA</td><td>RBUKRS=FR01|GJAHR=2026|BELNR=0100000040|DOCLN=000010</td><td>*</td><td></td><td>removed (exact copy)</td></tr>
+<tr><td class="high">high</td><td>fx_not_converted</td><td>ACDOCA</td><td>RBUKRS=US01|GJAHR=2026|BELNR=0100000008|DOCLN=000001</td><td>KSL</td><td>56174.38</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="medium">medium</td><td>missing_cost_center</td><td>ACDOCA</td><td>RBUKRS=FR01|GJAHR=2025|BELNR=5100000096|DOCLN=000002</td><td>RCNTR</td><td></td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="medium">medium</td><td>missing_cost_center</td><td>ACDOCA</td><td>RBUKRS=FR01|GJAHR=2026|BELNR=5100000122|DOCLN=000002</td><td>RCNTR</td><td></td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>sign_error</td><td>ACDOCA</td><td>RBUKRS=FR01|GJAHR=2025|BELNR=9000000036|DOCLN=000002</td><td>HSL</td><td>69082.34</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="info">info</td><td>special_period</td><td>ACDOCA</td><td>RBUKRS=US01|GJAHR=2025|BELNR=0100000034|DOCLN=000001</td><td>POPER</td><td>13</td><td>kept, reported in period 12</td></tr>
+<tr><td class="high">high</td><td>unknown_account</td><td>ACDOCA</td><td>RBUKRS=FR01|GJAHR=2026|BELNR=5100000290|DOCLN=000002</td><td>RACCT</td><td>699999</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>unknown_cost_center</td><td>ACDOCA</td><td>RBUKRS=FR01|GJAHR=2025|BELNR=5100000019|DOCLN=000002</td><td>RCNTR</td><td>499999</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>unknown_cost_center</td><td>ACDOCA</td><td>RBUKRS=FR01|GJAHR=2025|BELNR=5100000047|DOCLN=000002</td><td>RCNTR</td><td>499999</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>unknown_cost_center</td><td>ACDOCA</td><td>RBUKRS=FR01|GJAHR=2025|BELNR=5100000234|DOCLN=000002</td><td>RCNTR</td><td>499999</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>unknown_cost_center</td><td>ACDOCA</td><td>RBUKRS=FR01|GJAHR=2026|BELNR=5100000126|DOCLN=000002</td><td>RCNTR</td><td>499999</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>wrong_period</td><td>ACDOCA</td><td>RBUKRS=FR01|GJAHR=2025|BELNR=5100000176|DOCLN=000002</td><td>POPER</td><td>8</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>wrong_period</td><td>ACDOCA</td><td>RBUKRS=FR01|GJAHR=2026|BELNR=5100000194|DOCLN=000002</td><td>POPER</td><td>9</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>wrong_period</td><td>ACDOCA</td><td>RBUKRS=US01|GJAHR=2025|BELNR=5100000050|DOCLN=000002</td><td>POPER</td><td>5</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="high">high</td><td>hours_outlier</td><td>AFKO_AFRU</td><td>RUECK=0000000228|RMZHL=00000001</td><td>ISM01</td><td>4019.7</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="medium">medium</td><td>unknown_work_center</td><td>AFKO_AFRU</td><td>RUECK=0000000216|RMZHL=00000002</td><td>ARBPL</td><td>FR-5AXX</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="medium">medium</td><td>component_not_in_bom</td><td>MATDOC</td><td>MBLNR=4910000419|MJAHR=2026|ZEILE=0001</td><td>MATNR</td><td>RM-AL7050-PL</td><td>kept, flagged in dq_rules</td></tr>
+<tr><td class="medium">medium</td><td>duplicate_row</td><td>MATDOC</td><td>MBLNR=4900000084|MJAHR=2025|ZEILE=0001</td><td>*</td><td></td><td>removed (exact copy)</td></tr>
+<tr><td class="medium">medium</td><td>missing_fx_rate</td><td>TCURR</td><td>KURST=C|FCURR=EUR|TCURR=USD|GDATU=79739069</td><td>*</td><td></td><td>kept, rate still missing</td></tr></table>
+<h2>4. Check against the simulator's planted anomalies</h2>
+<table><tr><th>anomaly_id</th><th>category</th><th>table</th><th>description</th><th>caught</th></tr>
+<tr><td>A01</td><td>duplicate_invoice</td><td>ACDOCA</td><td>Supplier 0000100002 invoice F25-27427 posted twice</td><td>yes</td></tr>
+<tr><td>A02</td><td>duplicate_invoice</td><td>ACDOCA</td><td>Supplier 0000200002 invoice F26-26079 posted twice</td><td>yes</td></tr>
+<tr><td>A03</td><td>duplicate_invoice</td><td>ACDOCA</td><td>Supplier 0000100003 invoice F26-89432 posted twice</td><td>yes</td></tr>
+<tr><td>A04</td><td>duplicate_row</td><td>ACDOCA</td><td>Identical line exported twice</td><td>yes</td></tr>
+<tr><td>A05</td><td>duplicate_row</td><td>ACDOCA</td><td>Identical line exported twice</td><td>yes</td></tr>
+<tr><td>A06</td><td>unknown_cost_center</td><td>ACDOCA</td><td>Cost center not in CSKS</td><td>yes</td></tr>
+<tr><td>A07</td><td>unknown_cost_center</td><td>ACDOCA</td><td>Cost center not in CSKS</td><td>yes</td></tr>
+<tr><td>A08</td><td>unknown_cost_center</td><td>ACDOCA</td><td>Cost center not in CSKS</td><td>yes</td></tr>
+<tr><td>A09</td><td>unknown_cost_center</td><td>ACDOCA</td><td>Cost center not in CSKS</td><td>yes</td></tr>
+<tr><td>A10</td><td>cost_center_company_mismatch</td><td>ACDOCA</td><td>FR01 posting on a US01 cost center</td><td>yes</td></tr>
+<tr><td>A11</td><td>cost_center_company_mismatch</td><td>ACDOCA</td><td>FR01 posting on a US01 cost center</td><td>yes</td></tr>
+<tr><td>A12</td><td>wrong_period</td><td>ACDOCA</td><td>POPER is one month after BUDAT</td><td>yes</td></tr>
+<tr><td>A13</td><td>wrong_period</td><td>ACDOCA</td><td>POPER is one month after BUDAT</td><td>yes</td></tr>
+<tr><td>A14</td><td>wrong_period</td><td>ACDOCA</td><td>POPER is one month after BUDAT</td><td>yes</td></tr>
+<tr><td>A15</td><td>special_period</td><td>ACDOCA</td><td>Year-end adjustment in special period 013</td><td>yes</td></tr>
+<tr><td>A16</td><td>unknown_account</td><td>ACDOCA</td><td>G/L account not in SKA1</td><td>yes</td></tr>
+<tr><td>A17</td><td>sign_error</td><td>ACDOCA</td><td>Revenue posted as a debit</td><td>yes</td></tr>
+<tr><td>A18</td><td>decimal_shift</td><td>ACDOCA</td><td>Amount entered 100x too high</td><td>yes</td></tr>
+<tr><td>A19</td><td>decimal_shift</td><td>ACDOCA</td><td>Amount entered 100x too high</td><td>yes</td></tr>
+<tr><td>A20</td><td>missing_cost_center</td><td>ACDOCA</td><td>Cost line without cost center</td><td>yes</td></tr>
+<tr><td>A21</td><td>missing_cost_center</td><td>ACDOCA</td><td>Cost line without cost center</td><td>yes</td></tr>
+<tr><td>A22</td><td>fx_not_converted</td><td>ACDOCA</td><td>KSL equals HSL in USD (no EUR conversion)</td><td>yes</td></tr>
+<tr><td>A23</td><td>duplicate_row</td><td>MATDOC</td><td>Goods receipt exported twice</td><td>yes</td></tr>
+<tr><td>A24</td><td>component_not_in_bom</td><td>MATDOC</td><td>Wrong raw material issued to an HX-1003 order</td><td>yes</td></tr>
+<tr><td>A25</td><td>hours_outlier</td><td>AFKO_AFRU</td><td>Confirmation typed with an extra digit</td><td>yes</td></tr>
+<tr><td>A26</td><td>unknown_work_center</td><td>AFKO_AFRU</td><td>Work center not in CRHD</td><td>yes</td></tr>
+<tr><td>A27</td><td>missing_fx_rate</td><td>TCURR</td><td>Closing rate for 09.2026 missing</td><td>yes</td></tr></table>
+</body></html>

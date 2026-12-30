@@ -1,0 +1,7 @@
+event_id,start,end,scope,kind,effect
+EV01,2026-04,2026-12,RM-TI64-BAR,price,purchase price +9% (titanium surcharge)
+EV02,2026-07,2026-10,FR-5AX,efficiency,cycle time +12% (spindle wear before overhaul)
+EV03,2026-10,2026-10,420100,one_off,"5-axis spindle overhaul, one-off 85,000 EUR on 615200"
+EV04,2026-01,2026-12,HX-1003,scrap,Inconel scrap rate 7% instead of 3%
+EV05,2026-05,2026-12,HX-1101,volume,BJ7 demand -20% (customer rate cut)
+EV06,2026-03,2026-12,US01,headcount,2 extra FTE hired in 510100 (not in budget)

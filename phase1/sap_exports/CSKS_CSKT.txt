@@ -1,0 +1,25 @@
+08.01.2027                    Dynamic List Display                    1
+Table:	CSKS
+Displayed Fields:	9 of 9	Fixed Columns:	0
+Exported by:	HXBATCH
+
+	KOKRS	KOSTL	DATBI	DATAB	BUKRS	KOSAR	VERAK	SPRAS	KTEXT
+	HX00	0000410100	31.12.9999	01.01.2020	FR01	P	Responsable atelier 	F	Usinage 5 axes      
+	HX00	0000410200	31.12.9999	01.01.2020	FR01	P	Responsable atelier 	F	Usinage 3 axes et to
+	HX00	0000410300	31.12.9999	01.01.2020	FR01	P	Responsable traiteme	F	Traitement de surfac
+	HX00	0000410400	31.12.9999	01.01.2020	FR01	P	Responsable assembla	F	Assemblage          
+	HX00	0000420100	31.12.9999	01.01.2020	FR01	S	Responsable maintena	F	Maintenance         
+	HX00	0000420200	31.12.9999	01.01.2020	FR01	S	Responsable qualité 	F	Qualité et CND      
+	HX00	0000420300	31.12.9999	01.01.2020	FR01	S	Responsable méthodes	F	Méthodes / industria
+	HX00	0000430100	31.12.9999	01.01.2020	FR01	S	Responsable logistiq	F	Logistique et magasi
+	HX00	0000490100	31.12.9999	01.01.2020	FR01	A	Directeur d'usine   	F	Direction usine     
+	HX00	0000490200	31.12.9999	01.01.2020	FR01	A	DAF                 	F	Finance et contrôle 
+	HX00	0000490300	31.12.9999	01.01.2020	FR01	A	RRH                 	F	Ressources humaines 
+	HX00	0000490400	31.12.9999	01.01.2020	FR01	A	Responsable IT      	F	Informatique        
+	HX00	0000510100	31.12.9999	01.01.2020	US01	P	Machining manager   	E	Machining 5-axis    
+	HX00	0000510200	31.12.9999	01.01.2020	US01	P	Machining manager   	E	Machining 3-axis    
+	HX00	0000510300	31.12.9999	01.01.2020	US01	P	Surface treatment le	E	Surface treatment   
+	HX00	0000520100	31.12.9999	01.01.2020	US01	S	Maintenance manager 	E	Maintenance         
+	HX00	0000520200	31.12.9999	01.01.2020	US01	S	Quality manager     	E	Quality and NDT     
+	HX00	0000530100	31.12.9999	01.01.2020	US01	S	Logistics manager   	E	Logistics and wareho
+	HX00	0000590100	31.12.9999	01.01.2020	US01	A	Plant controller    	E	Plant management and

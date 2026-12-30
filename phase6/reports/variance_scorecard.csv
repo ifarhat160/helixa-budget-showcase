@@ -1,0 +1,10 @@
+event_id,variance_type,scope,expected_eur,engine_eur,error_pct,rank_in_cause,found,effect
+E27-01,revenue_volume,HX-1101,-297845,-271201,8.9,1,True,BizJet 7 rate cut goes on: HX-1101 sells 20% below the 2027 driver
+E27-02,sales_price,HX-1002,-49236,-47289,4.0,1,True,SL200 customer gets a 4% price concession on HX-1002
+E27-03,material_price,RM-AL7050-PL,-37765,-36100,4.4,1,True,aluminium 7050 plate surcharge +8% (both plants)
+E27-04,material_yield,HX-1003,-6353,-6353,0.0,1,True,Inconel scrap 8% instead of 3% on HX-1003
+E27-05,efficiency,US-5AX,-38319,-34233,10.7,1,True,US 5-axis cycle time +15% (new operators)
+E27-06,labour_rate,FR01,-30928,-31542,2.0,1,True,French wage agreement +4% instead of the 2.5% in the budget
+E27-07,headcount,410100,-37477,-37477,0.0,1,True,2 temporary operators hired on 5-axis machining (not in budget)
+E27-08,spending,420100,-60000,-59747,0.4,1,True,"5-axis spindle replacement, one-off 60,000 EUR on 615200"
+E27-09,fx,US01,-76730,-76730,0.0,1,True,USD weaker than budget: EUR/USD 1.16 -> 1.215 vs 1.15

@@ -1,0 +1,12 @@
+{
+  "test_mode": true,
+  "test_recipient": "your.address@gmail.com",
+  "subject_prefix": "[BUD2027]",
+  "reply_days_before_reminder": 2,
+  "folders": {
+    "outbox": "outbox",
+    "returns": "returns",
+    "simulated_returns": "simulated_returns",
+    "logs": "logs"
+  }
+}

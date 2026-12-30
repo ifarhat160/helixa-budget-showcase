@@ -1,0 +1,16 @@
+08.01.2027                    Dynamic List Display                    1
+Table:	CRHD
+Displayed Fields:	11 of 11	Fixed Columns:	0
+Exported by:	HXBATCH
+
+	OBJTY	ARBPL	WERKS	KTEXT	KOSTL	LSTAR	TARIF	WAERS	ANZMA	KAPAZ	KAPEH
+	A	FR-5AX	FR10	5-axis machining                        	0000410100	MACHHR	145,00	EUR	6	1.920,000	H
+	A	FR-3AX	FR10	3-axis machining                        	0000410200	MACHHR	95,00	EUR	2	640,000	H
+	A	FR-TRN	FR10	CNC turning                             	0000410200	MACHHR	105,00	EUR	1	320,000	H
+	A	FR-SURF	FR10	Surface treatment line                  	0000410300	MACHHR	85,00	EUR	1	320,000	H
+	A	FR-NDT	FR10	Penetrant / ultrasonic inspection       	0000420200	MACHHR	110,00	EUR	2	640,000	H
+	A	FR-ASSY	FR10	Assembly benches                        	0000410400	MACHHR	70,00	EUR	3	960,000	H
+	A	US-5AX	US10	5-axis machining                        	0000510100	MACHHR	160,00	USD	3	960,000	H
+	A	US-3AX	US10	3-axis machining                        	0000510200	MACHHR	105,00	USD	2	640,000	H
+	A	US-SURF	US10	Surface treatment line                  	0000510300	MACHHR	90,00	USD	1	320,000	H
+	A	US-NDT	US10	Inspection                              	0000520200	MACHHR	120,00	USD	1	320,000	H

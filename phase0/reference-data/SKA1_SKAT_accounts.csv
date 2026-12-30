@@ -1,0 +1,21 @@
+KTOPL,SAKNR,TXT50,ACCOUNT_TYPE,SMART_AP_POSTING,GUESS
+HXCA,701000,Sales of finished goods,Revenue,N,Y
+HXCA,706000,"Services sold (repairs, NRE)",Revenue,N,Y
+HXCA,601000,Raw material purchases,Primary cost,Y,Y
+HXCA,602100,"Consumables (tools, chemicals)",Primary cost,Y,Y
+HXCA,603100,Change in raw material stock,Primary cost,N,Y
+HXCA,606100,"Energy (electricity, gas)",Primary cost,Y,Y
+HXCA,606300,Small equipment,Primary cost,Y,Y
+HXCA,611000,"Subcontracting (heat treatment, NDT)",Primary cost,Y,Y
+HXCA,613200,Rent,Primary cost,Y,Y
+HXCA,615200,Maintenance and repairs,Primary cost,Y,Y
+HXCA,622600,Fees and consulting,Primary cost,Y,Y
+HXCA,625100,Travel,Primary cost,Y,Y
+HXCA,626000,Telecom and IT services,Primary cost,Y,Y
+HXCA,641000,Salaries,Primary cost,N,Y
+HXCA,645000,Social charges,Primary cost,N,Y
+HXCA,681100,Depreciation,Primary cost,N,Y
+HXCA,666000,FX losses,Financial,N,Y
+HXCA,766000,FX gains,Financial,N,Y
+HXCA,943000,Activity allocation (machine hours),Secondary cost,N,Y
+HXCA,944000,Overhead assessment,Secondary cost,N,Y

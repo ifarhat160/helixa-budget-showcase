@@ -1,0 +1,28 @@
+anomaly_id,category,severity,table,record_key,field,injected_value,correct_value,description,expected_check
+A01,duplicate_invoice,high,ACDOCA,RBUKRS=FR01|GJAHR=2025|BELNR=5100000321|DOCLN=000002,BELNR,5100000321,duplicate of RBUKRS=FR01|GJAHR=2025|BELNR=5100000160|DOCLN=000002,Supplier 0000100002 invoice F25-27427 posted twice,same RBUKRS+LIFNR+XBLNR+HSL on two BELNR
+A02,duplicate_invoice,high,ACDOCA,RBUKRS=US01|GJAHR=2026|BELNR=5100000187|DOCLN=000002,BELNR,5100000187,duplicate of RBUKRS=US01|GJAHR=2026|BELNR=5100000077|DOCLN=000002,Supplier 0000200002 invoice F26-26079 posted twice,same RBUKRS+LIFNR+XBLNR+HSL on two BELNR
+A03,duplicate_invoice,high,ACDOCA,RBUKRS=FR01|GJAHR=2026|BELNR=5100000317|DOCLN=000002,BELNR,5100000317,duplicate of RBUKRS=FR01|GJAHR=2026|BELNR=5100000193|DOCLN=000002,Supplier 0000100003 invoice F26-89432 posted twice,same RBUKRS+LIFNR+XBLNR+HSL on two BELNR
+A04,duplicate_row,medium,ACDOCA,RBUKRS=FR01|GJAHR=2025|BELNR=0100000062|DOCLN=000001,*,row repeated,single row,Identical line exported twice,duplicate primary key RBUKRS+GJAHR+BELNR+DOCLN
+A05,duplicate_row,medium,ACDOCA,RBUKRS=FR01|GJAHR=2026|BELNR=0100000040|DOCLN=000010,*,row repeated,single row,Identical line exported twice,duplicate primary key RBUKRS+GJAHR+BELNR+DOCLN
+A06,unknown_cost_center,high,ACDOCA,RBUKRS=FR01|GJAHR=2025|BELNR=5100000019|DOCLN=000002,RCNTR,499999,490100,Cost center not in CSKS,RCNTR not found in CSKS_CSKT
+A07,unknown_cost_center,high,ACDOCA,RBUKRS=FR01|GJAHR=2025|BELNR=5100000047|DOCLN=000002,RCNTR,499999,420300,Cost center not in CSKS,RCNTR not found in CSKS_CSKT
+A08,unknown_cost_center,high,ACDOCA,RBUKRS=FR01|GJAHR=2025|BELNR=5100000234|DOCLN=000002,RCNTR,499999,420300,Cost center not in CSKS,RCNTR not found in CSKS_CSKT
+A09,unknown_cost_center,high,ACDOCA,RBUKRS=FR01|GJAHR=2026|BELNR=5100000126|DOCLN=000002,RCNTR,499999,490400,Cost center not in CSKS,RCNTR not found in CSKS_CSKT
+A10,cost_center_company_mismatch,high,ACDOCA,RBUKRS=FR01|GJAHR=2025|BELNR=5100000017|DOCLN=000002,RCNTR,510100,420100,FR01 posting on a US01 cost center,CSKS.BUKRS <> ACDOCA.RBUKRS
+A11,cost_center_company_mismatch,high,ACDOCA,RBUKRS=FR01|GJAHR=2026|BELNR=5100000310|DOCLN=000002,RCNTR,510100,420100,FR01 posting on a US01 cost center,CSKS.BUKRS <> ACDOCA.RBUKRS
+A12,wrong_period,high,ACDOCA,RBUKRS=US01|GJAHR=2025|BELNR=5100000050|DOCLN=000002,POPER,005,004,POPER is one month after BUDAT,POPER <> month(BUDAT) and POPER <= 012
+A13,wrong_period,high,ACDOCA,RBUKRS=FR01|GJAHR=2025|BELNR=5100000176|DOCLN=000002,POPER,008,007,POPER is one month after BUDAT,POPER <> month(BUDAT) and POPER <= 012
+A14,wrong_period,high,ACDOCA,RBUKRS=FR01|GJAHR=2026|BELNR=5100000194|DOCLN=000002,POPER,009,008,POPER is one month after BUDAT,POPER <> month(BUDAT) and POPER <= 012
+A15,special_period,info,ACDOCA,RBUKRS=US01|GJAHR=2025|BELNR=0100000034|DOCLN=000001,POPER,013,012,Year-end adjustment in special period 013,POPER > 012: map to period 012
+A16,unknown_account,high,ACDOCA,RBUKRS=FR01|GJAHR=2026|BELNR=5100000290|DOCLN=000002,RACCT,699999,606300,G/L account not in SKA1,RACCT not found in SKA1_SKAT
+A17,sign_error,high,ACDOCA,RBUKRS=FR01|GJAHR=2025|BELNR=9000000036|DOCLN=000002,HSL,69082.34,-69082.34,Revenue posted as a debit,701000 line with HSL > 0
+A18,decimal_shift,high,ACDOCA,RBUKRS=FR01|GJAHR=2025|BELNR=5100000260|DOCLN=000002,HSL,590090.00,5900.90,Amount entered 100x too high,amount outlier vs account history (z-score)
+A19,decimal_shift,high,ACDOCA,RBUKRS=FR01|GJAHR=2026|BELNR=5100000262|DOCLN=000002,HSL,106733.00,1067.33,Amount entered 100x too high,amount outlier vs account history (z-score)
+A20,missing_cost_center,medium,ACDOCA,RBUKRS=FR01|GJAHR=2025|BELNR=5100000096|DOCLN=000002,RCNTR,,420100,Cost line without cost center,primary cost account 6xxxxx with empty RCNTR (except 601/603)
+A21,missing_cost_center,medium,ACDOCA,RBUKRS=FR01|GJAHR=2026|BELNR=5100000122|DOCLN=000002,RCNTR,,420100,Cost line without cost center,primary cost account 6xxxxx with empty RCNTR (except 601/603)
+A22,fx_not_converted,high,ACDOCA,RBUKRS=US01|GJAHR=2026|BELNR=0100000008|DOCLN=000001,KSL,56174.38,48012.29,KSL equals HSL in USD (no EUR conversion),KSL <> HSL / TCURR M rate (tolerance 0.5%)
+A23,duplicate_row,medium,MATDOC,MBLNR=4900000084|MJAHR=2025|ZEILE=0001,*,row repeated,single row,Goods receipt exported twice,duplicate primary key MBLNR+MJAHR+ZEILE
+A24,component_not_in_bom,medium,MATDOC,MBLNR=4910000419|MJAHR=2026|ZEILE=0001,MATNR,RM-AL7050-PL,RM-IN718-BAR,Wrong raw material issued to an HX-1003 order,261 MATNR not in STKO_STPO of the order material
+A25,hours_outlier,high,AFKO_AFRU,RUECK=0000000228|RMZHL=00000001,ISM01,4019.700,401.970,Confirmation typed with an extra digit,ISM01 / (LMNGA+XMNGA) > 3x routing VGW01
+A26,unknown_work_center,medium,AFKO_AFRU,RUECK=0000000216|RMZHL=00000002,ARBPL,FR-5AXX,FR-5AX,Work center not in CRHD,ARBPL not found in CRHD
+A27,missing_fx_rate,medium,TCURR,KURST=C|FCURR=EUR|TCURR=USD|GDATU=79739069,*,row missing,1.16600,Closing rate for 09.2026 missing,one M and one C rate per month 01.2025-12.2026
